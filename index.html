@@ -73,7 +73,8 @@
   <div class="titulo">
     <h1>Nieve Roja</h1>
     <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
-    <a class="boton" href="#jugar">▶ JUGAR AHORA</a>
+    <a class="boton" href="#jugar" id="btnJugarYa">▶ JUGAR AHORA</a>
+    <a class="boton" id="btnTrailer">🎬 Ver tráiler</a>
     <a class="boton" href="#historia">La historia</a>
   </div>
 </header>
@@ -109,11 +110,12 @@
       <div class="marco" id="marco">
         <div class="cargar" id="portada">
           <a class="boton" id="btnJugar">▶ INICIAR NIEVE ROJA</a>
-          <p class="nota">Usa teclado y ratón. Pulsa <b>Esc</b> para pausar. Recomendado: Chrome o Edge en una computadora.</p>
+          <p class="nota">Usa teclado y ratón. Pulsa <b>Esc</b> para pausar. Recomendado: Chrome o Edge en una computadora. La primera carga descarga unos 260 MB; ten paciencia. ¿Va lento? Descarga la versión de Windows, descomprime el .zip y abre Nieve_Roja.exe.</p>
         </div>
       </div>
       <div class="acciones">
         <a class="boton" id="btnPantalla">⛶ Pantalla completa</a>
+        <a class="boton" id="btnWin" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/Nieve_Roja.zip">⬇ Descargar para Windows (.zip)</a>
         <a class="boton" id="btnInstr">📜 Cómo se juega</a>
         <a class="boton" href="docs/Instrucciones_Nieve_Roja.txt" download>⬇ Descargar instrucciones (.txt)</a>
       </div>
@@ -142,6 +144,10 @@
 </footer>
 
 <!-- Ventanas -->
+<dialog id="dlgTrailer" style="max-width:1000px">
+  <div class="cab"><h3>Tráiler</h3><button class="cerrar" data-cerrar>×</button></div>
+  <video id="videoGrande" controls playsinline preload="none" poster="img/poster.jpg" style="width:100%;display:block;background:#000"><source src="trailer.mp4" type="video/mp4"></video>
+</dialog>
 <dialog id="dlgInstr">
   <div class="cab"><h3>Cómo se juega</h3><button class="cerrar" data-cerrar>×</button></div>
   <pre id="txtInstr">Cargando…</pre>
@@ -151,30 +157,91 @@
   <iframe class="visor" id="visorGdd" title="GDD Nieve Roja"></iframe>
 </dialog>
 
+<script type="text/plain" id="instrTexto">NIEVE ROJA - INSTRUCCIONES DEL JUEGO
+====================================
+
+OBJETIVO
+El auto se quedó sin gasolina en Hollow Pines. Escapa de Stay Myers.
+  Ruta 1: granero (linterna y llave de la casa) -> casa (llave del garaje,
+          cuarto del fondo) -> garaje (bidón de gasolina) -> carga el auto y huye.
+  Ruta 2: mata a Stay Myers. En el Nivel 2 sal de la casa, llega al auto y
+          atropella a 2 payasos en la carretera.
+El objetivo actual aparece arriba a la izquierda y el mapa (M) marca adónde ir.
+
+CONTROLES (JUGADOR 1, se pueden cambiar en el menú Controles)
+  Moverse ................ W A S D
+  Mirar .................. Ratón
+  Correr ................. Shift izquierdo
+  Saltar / doble salto ... Espacio (otra vez en el aire)
+  Agacharse .............. Ctrl izquierdo
+  Interactuar ............ E
+  Linterna ............... F
+  Disparar / golpear ..... Clic izquierdo
+  Apuntar ................ Clic derecho
+  Recargar / cambiar pila  R
+  Botiquín / vendas ...... H
+  Manos/Linterna/Pistola/Hacha  1 / 2 / 3 / 4
+  Cambiar arma ........... Q
+  Modo de disparo ........ B (pistola / metralleta / escopeta)
+  Soltar objeto .......... G
+  Mapa ................... M
+  Ver controles .......... O
+  Cámara ................. Rueda del ratón (hasta primera persona)
+  Pausa / guardar ........ Esc
+
+JUGADOR 2 (pantalla dividida): flechas + teclado numérico, o un mando.
+
+CONSEJOS
+- La linterna se debilita al gastar la pila: busca pilas.
+- Los candados se rompen con un disparo o con el hacha (hace ruido).
+- El hacha aturde al payaso; 4 hachazos lo matan.
+- Guarda la partida desde la pausa (Esc).
+
+(c) 2026 Universidad Privada del Valle (UNIVALLE) - Game Developer
+Sarahi Cecilia Vargas Gironda · Nayely Lesly Cuellar Limachi · Mariela Neyza Ibañez Flores
+</script>
 <script>
   // Sonido del tráiler
   const video=document.getElementById('video'), bs=document.getElementById('btnSonido');
   bs.onclick=()=>{video.muted=!video.muted; if(!video.muted) video.play(); bs.textContent=video.muted?'🔇 Activar sonido':'🔊 Silenciar';};
   video.addEventListener('error',()=>bs.style.display='none',true);
 
-  // Juego (exportación WebGL de Unity en la carpeta /juego)
-  document.getElementById('btnJugar').onclick=()=>{
+  // ---- Juego ----
+  const marco=document.getElementById('marco');
+  let iniciado=false;
+  function iniciarJuego(){
+    if(iniciado) return; iniciado=true;
+    video.pause();                       // el tráiler se pausa para dejar recursos al juego
     const f=document.createElement('iframe');
-    f.src='juego/index.html'; f.allow='fullscreen; autoplay; gamepad'; f.title='Nieve Roja';
-    document.getElementById('portada').remove(); document.getElementById('marco').appendChild(f); f.focus();
+    f.src='juego/index.html'; f.allow='fullscreen; autoplay; gamepad; pointer-lock'; f.title='Nieve Roja';
+    document.getElementById('portada').remove(); marco.appendChild(f); f.focus();
+  }
+  document.getElementById('btnJugar').onclick=iniciarJuego;
+  document.getElementById('btnJugarYa').addEventListener('click',()=>setTimeout(iniciarJuego,400)); // baja a la sección y arranca
+  document.getElementById('btnPantalla').onclick=()=>{
+    iniciarJuego();
+    const fs=marco.requestFullscreen||marco.webkitRequestFullscreen;
+    if(fs){fs.call(marco);} else alert('Tu navegador no permite pantalla completa aquí. Usa Chrome o Edge en una computadora.');
   };
-  document.getElementById('btnPantalla').onclick=()=>{const m=document.getElementById('marco'); (m.requestFullscreen||m.webkitRequestFullscreen).call(m);};
 
-  // Ventanas
+  // ---- Ventanas ----
   const abrir=id=>document.getElementById(id).showModal();
   document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
-  document.getElementById('btnInstr').onclick=()=>{
-    abrir('dlgInstr');
-    fetch('docs/Instrucciones_Nieve_Roja.txt').then(r=>r.text()).then(t=>document.getElementById('txtInstr').textContent=t)
-      .catch(()=>document.getElementById('txtInstr').textContent='Descarga las instrucciones con el botón de abajo.');
+  document.querySelectorAll('dialog').forEach(d=>{
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    d.addEventListener('close',()=>{const v=d.querySelector('video'); if(v)v.pause(); if(d.id==='dlgGdd')document.getElementById('visorGdd').src='about:blank';});
+  });
+  document.getElementById('btnTrailer').onclick=()=>{
+    const g=document.getElementById('videoGrande'); video.pause(); abrir('dlgTrailer'); g.currentTime=0; g.play().catch(()=>{});
   };
-  document.getElementById('btnGdd').onclick=()=>{document.getElementById('visorGdd').src='docs/GDD_Nieve_Roja_Final.pdf'; abrir('dlgGdd');};
+  document.getElementById('btnInstr').onclick=()=>{
+    document.getElementById('txtInstr').textContent=document.getElementById('instrTexto').textContent.trim();
+    abrir('dlgInstr');
+  };
+  document.getElementById('btnGdd').onclick=()=>{
+    if(navigator.pdfViewerEnabled===false || /Android|iPhone|iPad/i.test(navigator.userAgent)){ window.open('docs/GDD_Nieve_Roja_Final.pdf','_blank'); return; }
+    document.getElementById('visorGdd').src='docs/GDD_Nieve_Roja_Final.pdf'; abrir('dlgGdd');
+  };
 
   // Nieve
   const c=document.getElementById('nieve'), x=c.getContext('2d'); let copos=[];
