@@ -98,7 +98,7 @@
 
 <main class="portada">
   <video id="video" autoplay muted loop playsinline poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video>
-  <button class="btn sonido" id="btnSonido">🔇 Sonido</button>
+  <button class="btn sonido" id="btnSonido">Activar sonido</button>
 
   <h1>Nieve Roja</h1>
   <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
@@ -127,7 +127,7 @@
   <div class="cab"><h2>Nieve Roja</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
     <div class="marco" id="marco"></div>
-    <div class="acciones"><a class="btn" id="btnPantalla">⛶ Pantalla completa</a></div>
+    <div class="acciones"><a class="btn" id="btnPantalla">Pantalla completa</a></div>
     <p class="nota">Chrome o Edge en computadora · teclado y ratón · la primera carga descarga unos 250 MB.</p>
   </div>
 </dialog>
@@ -136,7 +136,7 @@
 <dialog id="dlgDescargar" style="width:min(560px,calc(100% - 24px))">
   <div class="cab"><h2>Descargar</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo" style="text-align:center">
-    <a class="btn lleno" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/NieveRoja_Ejecutable_Final.zip">⬇ Nieve Roja para Windows (.zip · 199 MB)</a>
+    <a class="btn lleno" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/NieveRoja_Ejecutable_Final.zip">Nieve Roja para Windows (.zip · 199 MB)</a>
     <div class="aviso" style="text-align:left"><b>Al abrirlo:</b> descomprime el .zip y abre <b>Nieve Roja.exe</b>. Si Windows muestra “Windows protegió su PC”, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b> (sale porque el juego no tiene firma comercial).</div>
     <p class="nota">Windows 10/11 de 64 bits · 8 GB de RAM · tarjeta gráfica con DirectX 11.</p>
   </div>
@@ -220,9 +220,9 @@
       <tr><td>Moverse · Mirar</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Ratón</td><td>Sticks</td></tr>
       <tr><td>Correr · Saltar · Agacharse</td><td><kbd>Shift</kbd> · <kbd>Espacio</kbd> · <kbd>Ctrl</kbd></td><td>L3 · A · B</td></tr>
       <tr><td>Interactuar</td><td><kbd>E</kbd></td><td>X</td></tr>
-      <tr><td>Linterna</td><td><kbd>F</kbd></td><td>Cruceta ↑</td></tr>
+      <tr><td>Linterna</td><td><kbd>F</kbd></td><td>Cruceta </td></tr>
       <tr><td>Disparar · Apuntar</td><td>Clic izq. · Clic der.</td><td>RT · LT</td></tr>
-      <tr><td>Recargar · Botiquín</td><td><kbd>R</kbd> · <kbd>H</kbd></td><td>Y · Cruceta ↓</td></tr>
+      <tr><td>Recargar · Botiquín</td><td><kbd>R</kbd> · <kbd>H</kbd></td><td>Y · Cruceta </td></tr>
       <tr><td>Manos · Linterna · Pistola · Hacha</td><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> / rueda</td><td>RB</td></tr>
       <tr><td>Modo de disparo · Cámara</td><td><kbd>B</kbd> · <kbd>V</kbd></td><td>LB · R3</td></tr>
       <tr><td>Mapa · Pausa</td><td><kbd>M</kbd> · <kbd>Esc</kbd></td><td>Select · Start</td></tr>
@@ -231,9 +231,9 @@
       <tr><th>Acción</th><th>Teclado (lado derecho)</th><th>Mando</th></tr>
       <tr><td>Moverse · Mirar</td><td>Flechas · <kbd>Num 8</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd></td><td>Sticks</td></tr>
       <tr><td>Correr · Saltar</td><td><kbd>Shift der.</kbd> · <kbd>Num 0</kbd></td><td>L3 · A</td></tr>
-      <tr><td>Interactuar · Linterna</td><td><kbd>Enter</kbd> · <kbd>Num .</kbd></td><td>X · Cruceta ↑</td></tr>
+      <tr><td>Interactuar · Linterna</td><td><kbd>Enter</kbd> · <kbd>Num .</kbd></td><td>X · Cruceta </td></tr>
       <tr><td>Disparar · Apuntar</td><td><kbd>Num +</kbd> · <kbd>Num -</kbd></td><td>RT · LT</td></tr>
-      <tr><td>Recargar · Botiquín</td><td><kbd>Num 9</kbd> · <kbd>Num 3</kbd></td><td>Y · Cruceta ↓</td></tr>
+      <tr><td>Recargar · Botiquín</td><td><kbd>Num 9</kbd> · <kbd>Num 3</kbd></td><td>Y · Cruceta </td></tr>
       <tr><td>Pausa</td><td><kbd>Retroceso</kbd></td><td>Start</td></tr>
     </table>
     <p class="nota">Las teclas se pueden cambiar en el menú Controles del juego.</p>
@@ -246,8 +246,8 @@
   <div class="cab"><h2>Cómo jugar</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
     <pre>OBJETIVO
-• Final A: granero (linterna y llave) → casa (llave del garaje)
-  → garaje (gasolina) → carga el auto y huye.
+• Final A: granero (linterna y llave) casa (llave del garaje)
+  garaje (gasolina) carga el auto y huye.
 • Final B: mata a Stay Myers. En el Nivel 2 llega al auto y
   atropella a 2 payasos (si ya no quedan, huye en el auto).
 
@@ -256,7 +256,7 @@ CONSEJOS
 • Los candados se rompen con un disparo o con el hacha.
 • Si Stay entra a la casa, escóndete en un armario.
 • Guarda la partida desde la pausa (Esc).</pre>
-    <div class="acciones"><a class="btn" href="docs/Instrucciones_Nieve_Roja.txt" download>⬇ Descargar instrucciones</a></div>
+    <div class="acciones"><a class="btn" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar instrucciones</a></div>
   </div>
 </dialog>
 
@@ -265,7 +265,7 @@ CONSEJOS
   <div class="cab"><h2>Documento de diseño (GDD)</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
     <iframe class="visor" id="visorGdd" title="GDD Nieve Roja"></iframe>
-    <div class="acciones"><a class="btn" href="docs/GDD_Nieve_Roja_Final.pdf" download>⬇ PDF</a></div>
+    <div class="acciones"><a class="btn" href="docs/GDD_Nieve_Roja_Final.pdf" download>PDF</a></div>
   </div>
 </dialog>
 
@@ -285,7 +285,7 @@ CONSEJOS
 <script>
   const $=id=>document.getElementById(id), video=$('video');
   // Sonido del video de fondo
-  $('btnSonido').onclick=()=>{video.muted=!video.muted;if(!video.muted)video.play();$('btnSonido').textContent=video.muted?'🔇 Sonido':'🔊 Sonido';};
+  $('btnSonido').onclick=()=>{video.muted=!video.muted;if(!video.muted)video.play();$('btnSonido').textContent=video.muted?'Activar sonido':'Silenciar';};
   video.addEventListener('error',()=>$('btnSonido').style.display='none',true);
 
   // Juego (se carga una sola vez y sigue vivo aunque cierres la ventana)
