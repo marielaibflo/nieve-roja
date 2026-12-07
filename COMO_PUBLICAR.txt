@@ -1,0 +1,34 @@
+NIEVE ROJA - CÓMO SUBIR LA PÁGINA A GITHUB PAGES
+================================================
+
+Todo está listo en: Descargas\NieveRoja_Web\NieveRoja_Web
+
+1) PROBAR EN TU COMPUTADORA (opcional)
+   - Abre una terminal en esa carpeta y escribe:  py servir.py
+   - Se abre el navegador en http://localhost:8080
+   - Revisa: portada, galería, personajes, gameplay, GDD y "Juega ahora".
+
+2) SUBIR LA PÁGINA Y EL JUEGO WEB (repositorio marielaibflo/nieve-roja)
+   En GitHub Desktop (o con git):
+   - Copia TODO el contenido de NieveRoja_Web\NieveRoja_Web dentro de la carpeta del repositorio
+     (index.html, img, docs, juego, trailer.mp4, gameplay.mp4, .nojekyll).
+   - Commit: "Página final de Nieve Roja"  ->  Push.
+   - En GitHub: Settings > Pages > Branch: main / (root) > Save.
+   - Espera 1-2 minutos y abre: https://marielaibflo.github.io/nieve-roja/
+   Nota: los archivos del juego están partidos en trozos de 90 MB (part00, part01...)
+   porque GitHub no acepta archivos de más de 100 MB. No los juntes.
+
+3) SUBIR LA VERSIÓN PARA WINDOWS (.exe)
+   - En GitHub: Releases > Draft a new release > Tag: v1.0
+   - Arrastra el archivo Descargas\Nieve_Roja.zip  (debe llamarse exactamente así)
+   - Publish release.
+   - El botón "Descargar para Windows" de la página ya apunta a ese archivo.
+
+4) SI EL JUEGO NO CARGA EN LA PÁGINA
+   - Usa Chrome o Edge en computadora.
+   - Borra la caché (Ctrl + F5).
+   - Revisa que en juego\Build estén: subirjuego.loader.js, subirjuego.framework.js,
+     subirjuego.wasm y subirjuego.data.part00, part01, part02...
+
+Mariela Neyza Ibañez Flores · Nayely Lesly Cuellar Limachi · Sarahi Cecilia Vargas Gironda
+UNIVALLE · Game Developer · 2026

@@ -24,10 +24,16 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Georg
   const err=m=>{const e=$('error');e.style.display='block';e.textContent=m;};
   // El archivo .data pesa ~270 MB; GitHub Pages solo admite archivos de <100 MB,
   // por eso está partido en trozos (part00, part01, part02…) y aquí se vuelve a unir.
-  const PARTES=['Build/subirjuego.data.part00', 'Build/subirjuego.data.part01', 'Build/subirjuego.data.part02'];
+  // Busca cuántos trozos hay (part00, part01, part02…) para no tener que editar esta página en cada versión.
+  const PARTES=[]; const tam=[];
   try{
+    for(let i=0;i<20;i++){
+      const u='Build/subirjuego.data.part'+String(i).padStart(2,'0');
+      const r=await fetch(u,{method:'HEAD',cache:'no-store'}); if(!r.ok) break;
+      PARTES.push(u); tam.push(+r.headers.get('content-length')||0);
+    }
+    if(!PARTES.length) throw new Error('no se encontraron los archivos del juego en Build/');
     const trozos=[]; let total=0, bajado=0;
-    const tam=await Promise.all(PARTES.map(async u=>{try{const r=await fetch(u,{method:'HEAD'});return +r.headers.get('content-length')||0;}catch(e){return 0;}}));
     total=tam.reduce((a,b)=>a+b,0)||270655114;
     for(const u of PARTES){
       const r=await fetch(u); if(!r.ok) throw new Error('No se encontró '+u+' ('+r.status+')');

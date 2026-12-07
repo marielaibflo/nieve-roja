@@ -3,69 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nieve Roja</title>
-<meta name="description" content="Nieve Roja: videojuego de terror y supervivencia hecho en Unity. UNIVALLE – Game Developer 2026.">
+<title>Nieve Roja – Videojuego de terror | UNIVALLE</title>
+<meta name="description" content="Nieve Roja: videojuego de terror y supervivencia hecho en Unity. Una noche de Halloween, un bosque nevado y un payaso que caza a quien cruza su cerca. UNIVALLE – Game Developer 2026.">
+<meta property="og:title" content="Nieve Roja">
+<meta property="og:description" content="Una noche. Un bosque. Algo que sonríe en la oscuridad.">
+<meta property="og:image" content="img/poster.jpg">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="juego/TemplateData/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{--rojo:#b3121c;--rojo2:#ff2a36;--negro:#07080b;--panel:#11131a;--texto:#e8e6e3;--gris:#9a9aa3}
+  :root{--rojo:#b3121c;--rojo2:#ff2a36;--negro:#07080b;--panel:#10121a;--panel2:#161821;--texto:#e8e6e3;--gris:#9a9aa3;--borde:#2b0a0d}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--negro);color:var(--texto);font-family:'Lora',Georgia,serif;line-height:1.6;overflow-x:hidden}
-  /* nieve */
-  #nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
-  main,header,footer{position:relative;z-index:2}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--negro);color:var(--texto);font-family:'Lora',Georgia,serif;line-height:1.65;overflow-x:hidden}
+  img{max-width:100%;display:block}
   a{color:var(--rojo2)}
-  .cont{max-width:1100px;margin:0 auto;padding:0 16px}
+  #nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
+  main,header,footer,nav{position:relative;z-index:2}
+  .cont{max-width:1180px;margin:0 auto;padding:0 20px}
 
-  /* tráiler */
-  .trailer{position:relative;height:100vh;min-height:520px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#000}
-  .trailer video,.trailer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
-  .trailer::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%),linear-gradient(to bottom,transparent 55%,var(--negro))}
-  .trailer .titulo{position:relative;z-index:2;text-align:center;padding-bottom:9vh}
-  h1{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(64px,13vw,170px);margin:0;color:var(--rojo2);letter-spacing:4px;text-shadow:0 0 18px rgba(255,0,0,.55),0 6px 0 #3a0004;animation:latido 3.5s infinite}
+  /* Barra de navegación */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 24px;transition:background .3s,box-shadow .3s}
+  nav.solida{background:rgba(7,8,11,.92);backdrop-filter:blur(6px);box-shadow:0 1px 0 var(--borde)}
+  nav .logo{font-family:'Creepster',cursive;font-size:30px;color:var(--rojo2);text-decoration:none;letter-spacing:2px;text-shadow:0 0 10px rgba(255,0,0,.5)}
+  nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+  nav ul a{color:#ddd;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:3px;transition:.2s}
+  nav ul a:hover{color:#fff;background:rgba(179,18,28,.35)}
+  nav .jugar{border:1px solid var(--rojo);background:rgba(120,0,8,.45);color:#fff}
+  #menuBtn{display:none;background:none;border:1px solid var(--rojo);color:#fff;font-size:22px;padding:2px 10px;cursor:pointer}
+
+  /* Portada */
+  .portada{position:relative;height:100vh;min-height:560px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#000}
+  .portada video,.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+  .portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.85) 100%),linear-gradient(to bottom,rgba(0,0,0,.35),transparent 25%,transparent 55%,var(--negro))}
+  .portada .titulo{position:relative;z-index:2;text-align:center;padding-bottom:10vh}
+  h1{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(70px,13vw,180px);margin:0;color:var(--rojo2);letter-spacing:5px;line-height:1;text-shadow:0 0 22px rgba(255,0,0,.55),0 6px 0 #3a0004;animation:latido 3.5s infinite}
   @keyframes latido{0%,100%{transform:scale(1)}8%{transform:scale(1.03)}16%{transform:scale(1)}}
-  .lema{font-style:italic;font-size:clamp(17px,2.2vw,23px);margin:4px 0 22px;color:#ddd}
+  .lema{font-style:italic;font-size:clamp(17px,2.2vw,24px);margin:10px 0 26px;color:#ddd}
+  .etiquetas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px}
+  .etiquetas span{font-size:13px;letter-spacing:1px;text-transform:uppercase;border:1px solid #4a161b;background:rgba(20,10,12,.7);padding:4px 12px;color:#ccc}
   .boton{display:inline-block;padding:13px 28px;margin:6px;border:2px solid var(--rojo);background:rgba(120,0,8,.35);color:#fff;text-decoration:none;font:700 16px 'Lora',serif;letter-spacing:1px;cursor:pointer;border-radius:3px;transition:.2s}
-  .boton:hover{background:var(--rojo);box-shadow:0 0 22px rgba(255,30,40,.6)}
-  .sonido{position:absolute;right:18px;top:18px;z-index:3}
+  .boton:hover{background:var(--rojo);box-shadow:0 0 22px rgba(255,30,40,.6);transform:translateY(-1px)}
+  .boton.lleno{background:var(--rojo)}
+  .sonido{position:absolute;right:20px;top:78px;z-index:3;font-size:14px;padding:9px 16px}
+  .bajar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;color:#bbb;font-size:13px;letter-spacing:2px;text-decoration:none;animation:flota 2s infinite}
+  @keyframes flota{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 
-  section{padding:70px 0}
-  h2{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(38px,5vw,56px);color:var(--rojo2);margin:0 0 18px;letter-spacing:2px;text-shadow:0 0 10px rgba(255,0,0,.4)}
-  .dos{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
-  .dos img{width:100%;border:3px solid #2b0a0d;box-shadow:0 0 35px rgba(179,18,28,.35)}
-  .datos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-  .datos span{border:1px solid #3a1418;background:#140a0c;padding:5px 12px;font-size:14px;color:#ddd}
-  .historia{background:linear-gradient(180deg,transparent,#120406 25%,#120406 75%,transparent)}
-  .historia p{font-size:18px}
-  .historia p::first-letter{font-family:'Creepster',cursive;color:var(--rojo2);font-size:2.4em;float:left;line-height:1;margin:4px 8px 0 0}
+  /* Secciones */
+  section{padding:90px 0}
+  .alt{background:linear-gradient(180deg,transparent,#0e0306 18%,#0e0306 82%,transparent)}
+  h2{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(40px,5vw,62px);color:var(--rojo2);margin:0 0 8px;letter-spacing:2px;text-shadow:0 0 10px rgba(255,0,0,.4)}
+  .sub{color:var(--gris);margin:0 0 34px;font-style:italic;font-size:18px}
+  .centro{text-align:center}
+  .dos{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
+  .marcoimg{border:3px solid var(--borde);box-shadow:0 0 40px rgba(179,18,28,.35)}
+  .rasgos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+  .rasgo{background:var(--panel);border:1px solid #241014;border-top:3px solid var(--rojo);padding:20px}
+  .rasgo b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+  .rasgo p{margin:0;color:#bbb;font-size:15px}
+  .rasgo i{font-style:normal;font-size:26px;display:block;margin-bottom:8px}
+  .historia p{font-size:18.5px}
+  .historia p:first-of-type::first-letter{font-family:'Creepster',cursive;color:var(--rojo2);font-size:2.6em;float:left;line-height:1;margin:4px 10px 0 0}
+  .cita{border-left:3px solid var(--rojo);padding:6px 0 6px 18px;margin:22px 0;font-style:italic;color:#fff;font-size:20px}
 
-  /* juego */
+  /* Personajes */
+  .personajes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pj{background:var(--panel);border:1px solid #241014;overflow:hidden;transition:.25s}
+  .pj:hover{transform:translateY(-4px);box-shadow:0 10px 40px rgba(179,18,28,.35);border-color:var(--rojo)}
+  .pj .foto{aspect-ratio:4/5;background:#15161c;overflow:hidden}
+  .pj .foto img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+  .pj:hover .foto img{transform:scale(1.04)}
+  .pj .info{padding:18px 20px 22px}
+  .pj h3{margin:0;font-family:'Creepster',cursive;font-weight:400;font-size:32px;color:var(--rojo2);letter-spacing:1px}
+  .pj .rol{color:var(--gris);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+  .pj p{margin:0;font-size:15px;color:#ccc}
+  .familia{margin-top:30px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;background:var(--panel);border:1px solid #241014;padding:24px}
+
+  /* Galería */
+  .filtros{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .filtros button{background:transparent;border:1px solid #4a161b;color:#ccc;padding:7px 16px;font:15px 'Lora',serif;cursor:pointer;border-radius:3px}
+  .filtros button.activo,.filtros button:hover{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .galeria figure{margin:0;position:relative;overflow:hidden;cursor:zoom-in;background:#000;aspect-ratio:16/10;border:1px solid #241014}
+  .galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s;filter:brightness(.9)}
+  .galeria figure:hover img{transform:scale(1.06);filter:brightness(1.05)}
+  .galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#eee}
+  .galeria figure.oculto{display:none}
+  #visorImg{max-width:1200px;background:#000}
+  #visorImg img{width:100%;max-height:80vh;object-fit:contain}
+  #visorImg p{margin:0;padding:10px 16px;color:#ccc}
+
+  /* Video y juego */
   .marco{position:relative;width:100%;aspect-ratio:16/9;background:#000 url(img/fondo.jpg) center/cover;border:3px solid var(--rojo);box-shadow:0 0 45px rgba(255,0,20,.35)}
-  .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .marco .cargar{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.55);text-align:center;padding:16px}
-  .nota{color:var(--gris);font-size:14px;margin-top:10px}
+  .marco iframe,.marco video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .marco .cargar{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.6);text-align:center;padding:16px}
+  .nota{color:var(--gris);font-size:14px;margin-top:10px;max-width:720px}
   .acciones{display:flex;flex-wrap:wrap;justify-content:center;margin-top:22px}
 
-  /* ventanas */
+  /* Controles */
+  .pestanas{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+  .tabla{width:100%;border-collapse:collapse;background:var(--panel);font-size:15.5px}
+  .tabla th{background:#2a070b;color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+  .tabla td{padding:9px 14px;border-bottom:1px solid #1f1418}
+  .tabla tr:hover td{background:#1a0d10}
+  kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;margin:1px 2px;border:1px solid #555;border-bottom-width:3px;border-radius:4px;background:#1c1e26;font:13px Consolas,monospace;color:#fff}
+  .req{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+  .caja{background:var(--panel);border:1px solid #241014;padding:22px}
+  .caja h3{margin:0 0 10px;color:#fff;font-size:20px}
+  .caja ul{margin:0;padding-left:20px;color:#ccc}
+
+  /* Equipo */
+  .equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .miembro{background:var(--panel);border:1px solid #241014;border-top:3px solid var(--rojo);padding:28px 20px;text-align:center}
+  .miembro .ini{width:86px;height:86px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#5a0b12,#1a0306);border:2px solid var(--rojo);font:400 38px 'Creepster',cursive;color:#fff}
+  .miembro b{display:block;font-size:18px;color:#fff}
+  .miembro span{color:var(--gris);font-size:14px}
+
+  /* Ventanas */
   dialog{max-width:820px;width:calc(100% - 32px);background:var(--panel);color:var(--texto);border:2px solid var(--rojo);padding:0;box-shadow:0 0 60px rgba(255,0,0,.35)}
-  dialog::backdrop{background:rgba(0,0,0,.8)}
+  dialog::backdrop{background:rgba(0,0,0,.85)}
   .cab{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#2a070b}
   .cab h3{margin:0;font-family:'Creepster',cursive;font-weight:400;font-size:30px;color:var(--rojo2);letter-spacing:1px}
-  .cerrar{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+  .cerrar{background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
   pre{white-space:pre-wrap;margin:0;padding:18px;max-height:65vh;overflow:auto;font:15px/1.5 Consolas,monospace;color:#ddd}
-  .visor{width:100%;height:70vh;border:0;background:#fff}
+  .visor{width:100%;height:72vh;border:0;background:#fff}
 
-  footer{border-top:2px solid #2b0a0d;background:#050507;padding:30px 0;text-align:center;color:var(--gris);font-size:15px}
+  footer{border-top:2px solid var(--borde);background:#050507;padding:36px 0;text-align:center;color:var(--gris);font-size:15px}
   footer b{color:#ddd}
-  @media(max-width:760px){.dos{grid-template-columns:1fr}section{padding:48px 0}}
+  footer .logo{font-family:'Creepster',cursive;font-size:40px;color:var(--rojo2);letter-spacing:2px}
+
+  /* Aparición al bajar */
+  .aparece{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+  .aparece.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .rasgos{grid-template-columns:1fr 1fr}.personajes,.equipo{grid-template-columns:1fr}.dos,.familia,.req{grid-template-columns:1fr}
+    nav ul{display:none;position:absolute;top:58px;right:12px;flex-direction:column;background:rgba(7,8,11,.97);border:1px solid var(--borde);padding:8px}
+    nav ul.abierto{display:flex}#menuBtn{display:block}section{padding:60px 0}
+  }
+  @media(prefers-reduced-motion:reduce){h1,.bajar{animation:none}.aparece{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<canvas id="nieve"></canvas>
+<canvas id="nieve" aria-hidden="true"></canvas>
 
-<!-- 1. TRÁILER: lo primero que se ve -->
-<header class="trailer">
+<nav id="nav">
+  <a class="logo" href="#inicio">Nieve Roja</a>
+  <button id="menuBtn" aria-label="Menú">☰</button>
+  <ul id="menu">
+    <li><a href="#juego-desc">El juego</a></li>
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#personajes">Personajes</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#gameplay">Gameplay</a></li>
+    <li><a href="#controles">Controles</a></li>
+    <li><a href="#gdd">GDD</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a class="jugar" href="#jugar">▶ Jugar</a></li>
+  </ul>
+</nav>
+
+<!-- PORTADA con el tráiler de fondo -->
+<header class="portada" id="inicio">
   <video id="video" autoplay muted loop playsinline poster="img/poster.jpg">
     <source src="trailer.mp4" type="video/mp4">
   </video>
@@ -73,178 +174,324 @@
   <div class="titulo">
     <h1>Nieve Roja</h1>
     <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
-    <a class="boton" href="#jugar" id="btnJugarYa">▶ JUGAR AHORA</a>
+    <div class="etiquetas"><span>Terror</span><span>Supervivencia</span><span>1 o 2 jugadores</span><span>PC y navegador</span></div>
+    <a class="boton lleno" href="#jugar" id="btnJugarYa">▶ JUGAR AHORA</a>
     <a class="boton" id="btnTrailer">🎬 Ver tráiler</a>
-    <a class="boton" href="#historia">La historia</a>
+    <a class="boton" href="#gameplay">🎮 Ver gameplay</a>
   </div>
+  <a class="bajar" href="#juego-desc">▼ DESCUBRE MÁS</a>
 </header>
 
 <main>
-  <!-- 2. DESCRIPCIÓN -->
+  <!-- EL JUEGO -->
   <section id="juego-desc">
-    <div class="cont dos">
-      <div>
-        <h2>El juego</h2>
-        <p><b>Nieve Roja</b> es un videojuego de terror y supervivencia. Una noche de Halloween, el auto de Valeria y Luciano se queda sin gasolina en una carretera nevada de Hollow Pines… justo en el territorio de <b>Stay Myers</b>, un payaso asesino que caza a todo el que cruza su cerca.</p>
-        <p>Explora el granero, la casa y el garaje, busca la gasolina y huye. O enfréntate a Stay con la linterna, la pistola y el hacha… si te atreves a conocer a su familia.</p>
-        <div class="datos"><span>Terror / Supervivencia</span><span>1 o 2 jugadores</span><span>Primera y tercera persona</span><span>Hecho en Unity</span></div>
+    <div class="cont">
+      <div class="dos aparece">
+        <div>
+          <h2>El juego</h2>
+          <p class="sub">Terror y supervivencia en un bosque nevado.</p>
+          <p><b>Nieve Roja</b> es un videojuego de terror y supervivencia. Una noche de Halloween, el auto de Valeria y Luciano se queda sin gasolina en una carretera nevada de Hollow Pines… justo en el territorio de <b>Stay Myers</b>, un payaso asesino que caza a todo el que cruza su cerca.</p>
+          <p>Explora el granero, la casa y el garaje, busca la gasolina y huye. O enfréntate a Stay con la linterna, la pistola y el hacha… si te atreves a conocer a su familia.</p>
+        </div>
+        <img class="marcoimg" src="img/galeria/carretera.jpg" alt="Valeria y Luciano en la carretera nevada, junto al auto" loading="lazy">
       </div>
-      <img src="img/familia.jpg" alt="La familia de Stay Myers en la feria de Halloween">
+      <div class="rasgos aparece">
+        <div class="rasgo"><i>🔦</i><b>Linterna que se agota</b><p>La luz se debilita con la pila. Busca pilas o quédate a oscuras.</p></div>
+        <div class="rasgo"><i>🪓</i><b>Pistola y hacha</b><p>Pistola, metralleta y escopeta, o el hacha para romper candados.</p></div>
+        <div class="rasgo"><i>👥</i><b>1 o 2 jugadores</b><p>Juega solo o con un amigo en pantalla dividida.</p></div>
+        <div class="rasgo"><i>🎭</i><b>Dos finales y un Nivel 2</b><p>Huye con gasolina… o mata a Stay y enfrenta a su familia.</p></div>
+      </div>
     </div>
   </section>
 
-  <!-- 3. HISTORIA -->
-  <section id="historia" class="historia">
-    <div class="cont">
-      <h2>La historia</h2>
-      <p>Hace muchos años, cada Halloween, el condado de Hollow Pines celebraba su gran feria. Stay Myers trabajaba allí, y esa noche lo acompañaban su esposa y sus dos hijos. Una chispa cayó sobre una carpa y el fuego se lo tragó todo.</p>
-      <p>De las cenizas despertó una maldición: <i>quien no quiera morir, tendrá que matar</i>. Stay perdió la razón y se puso la máscara de payaso. Desde entonces, cada Halloween, quien cruza su cerca se convierte en su presa.</p>
-      <p>Esta noche, el auto se apagó frente a su reja. Detrás, en la oscuridad, hay un granero con una luz encendida…</p>
+  <!-- HISTORIA -->
+  <section id="historia" class="alt historia">
+    <div class="cont dos aparece">
+      <div>
+        <h2>La historia</h2>
+        <p>Hace muchos años, cada Halloween, el condado de Hollow Pines celebraba su gran feria. Stay Myers trabajaba allí, y esa noche lo acompañaban su esposa y sus dos hijos. Una chispa cayó sobre una carpa y el fuego se lo tragó todo.</p>
+        <p class="cita">«Quien no quiera morir… tendrá que matar.»</p>
+        <p>De las cenizas despertó una maldición. Stay perdió la razón y se puso la máscara de payaso. Desde entonces, cada Halloween, quien cruza su cerca se convierte en su presa.</p>
+        <p>Esta noche, el auto se apagó frente a su reja. Detrás, en la oscuridad, hay un granero con una luz encendida…</p>
+      </div>
+      <img class="marcoimg" src="img/galeria/comic_historia_2.jpg" alt="Cómic: el incendio de la feria y la maldición" loading="lazy">
     </div>
   </section>
 
-  <!-- 4. EL JUEGO DENTRO DE LA PÁGINA -->
-  <section id="jugar">
+  <!-- PERSONAJES -->
+  <section id="personajes">
     <div class="cont">
-      <h2>Juega ahora</h2>
+      <div class="centro aparece"><h2>Personajes</h2><p class="sub">Modelos 3D propios del equipo.</p></div>
+      <div class="personajes aparece">
+        <article class="pj"><div class="foto"><img src="img/personajes/valeria.jpg" alt="Valeria" loading="lazy"></div>
+          <div class="info"><h3>Valeria</h3><div class="rol">Protagonista · Jugador 1</div><p>Curiosa, observadora y valiente. No está preparada para un peligro real, pero no se rinde.</p></div></article>
+        <article class="pj"><div class="foto"><img src="img/personajes/luciano.jpg" alt="Luciano" loading="lazy"></div>
+          <div class="info"><h3>Luciano</h3><div class="rol">Protagonista · Jugador 2</div><p>Acompaña a Valeria a la fiesta. En modo de dos jugadores es el segundo personaje.</p></div></article>
+        <article class="pj"><div class="foto"><img src="img/personajes/stay.jpg" alt="Stay Myers" loading="lazy"></div>
+          <div class="info"><h3>Stay Myers</h3><div class="rol">El jefe</div><p>Trabajador de la feria que lo perdió todo en el incendio. Escucha cada ruido, persigue y ataca con el hacha.</p></div></article>
+      </div>
+      <div class="familia aparece">
+        <img src="img/personajes/familia.jpg" alt="Stay Myers y la familia de payasos" loading="lazy">
+        <div><h3 style="font-family:Creepster,cursive;font-weight:400;font-size:34px;color:var(--rojo2);margin:0 0 8px">La familia de payasos</h3>
+          <p>Si matas a Stay, la maldición despierta a ocho payasos más, cada uno con su propia máscara. Seis rodean la casa y dos esperan en la carretera. Para escapar en el Nivel 2 tendrás que atropellarlos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="alt">
+    <div class="cont">
+      <div class="centro aparece"><h2>Galería</h2><p class="sub">Imágenes reales del juego, los cómics y las fotos que encontrarás en la casa.</p></div>
+      <div class="filtros" id="filtros">
+        <button class="activo" data-f="todo">Todo</button><button data-f="juego">Juego</button><button data-f="comic">Cómics</button><button data-f="fotos">Fotos de la casa</button>
+      </div>
+      <div class="galeria" id="gal">
+        <figure data-c="juego"><img src="img/galeria/carretera.jpg" alt="" loading="lazy"><figcaption>La carretera nevada</figcaption></figure>
+        <figure data-c="juego"><img src="img/galeria/protagonistas.jpg" alt="" loading="lazy"><figcaption>Valeria y Luciano</figcaption></figure>
+        <figure data-c="juego"><img src="img/galeria/granero.jpg" alt="" loading="lazy"><figcaption>El granero</figcaption></figure>
+        <figure data-c="juego"><img src="img/galeria/granero_interior.jpg" alt="" loading="lazy"><figcaption>Dentro del granero</figcaption></figure>
+        <figure data-c="juego"><img src="img/galeria/casa.jpg" alt="" loading="lazy"><figcaption>La casa de Stay Myers</figcaption></figure>
+        <figure data-c="comic"><img src="img/galeria/comic_historia_1.jpg" alt="" loading="lazy"><figcaption>Cómic · La feria de Halloween</figcaption></figure>
+        <figure data-c="comic"><img src="img/galeria/comic_historia_2.jpg" alt="" loading="lazy"><figcaption>Cómic · El incendio</figcaption></figure>
+        <figure data-c="comic"><img src="img/galeria/comic_historia_3.jpg" alt="" loading="lazy"><figcaption>Cómic · Sin gasolina</figcaption></figure>
+        <figure data-c="comic"><img src="img/galeria/comic_historia_4.jpg" alt="" loading="lazy"><figcaption>Cómic · La reja</figcaption></figure>
+        <figure data-c="comic"><img src="img/galeria/comic_nivel2_2.jpg" alt="" loading="lazy"><figcaption>Cómic · La familia de payasos</figcaption></figure>
+        <figure data-c="comic"><img src="img/galeria/comic_final_2.jpg" alt="" loading="lazy"><figcaption>Cómic · Esperando a su próxima víctima</figcaption></figure>
+        <figure data-c="fotos"><img src="img/galeria/foto_1.jpg" alt="" loading="lazy"><figcaption>Foto · La familia Myers</figcaption></figure>
+        <figure data-c="fotos"><img src="img/galeria/foto_2.jpg" alt="" loading="lazy"><figcaption>Foto · La feria de Hollow Pines</figcaption></figure>
+        <figure data-c="fotos"><img src="img/galeria/foto_3.jpg" alt="" loading="lazy"><figcaption>Foto · Periódico del condado</figcaption></figure>
+        <figure data-c="fotos"><img src="img/galeria/foto_4.jpg" alt="" loading="lazy"><figcaption>Foto · La maldición</figcaption></figure>
+        <figure data-c="fotos"><img src="img/galeria/foto_5.jpg" alt="" loading="lazy"><figcaption>Foto · El taller</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMEPLAY -->
+  <section id="gameplay">
+    <div class="cont centro">
+      <div class="aparece"><h2>Gameplay</h2><p class="sub">Así se juega Nieve Roja: menú, cómics y la primera parte de la noche.</p></div>
+      <div class="marco aparece"><video id="videoGameplay" controls playsinline preload="none" poster="img/gameplay_poster.jpg"><source src="gameplay.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+
+  <!-- JUGAR -->
+  <section id="jugar" class="alt">
+    <div class="cont centro">
+      <div class="aparece"><h2>Juega ahora</h2><p class="sub">Directo en tu navegador, sin instalar nada.</p></div>
       <div class="marco" id="marco">
-        <div class="cargar" id="portada">
-          <a class="boton" id="btnJugar">▶ INICIAR NIEVE ROJA</a>
-          <p class="nota">Usa teclado y ratón. Pulsa <b>Esc</b> para pausar. Recomendado: Chrome o Edge en una computadora. La primera carga descarga unos 260 MB; ten paciencia. ¿Va lento? Descarga la versión de Windows, descomprime el .zip y abre Nieve_Roja.exe.</p>
+        <div class="cargar" id="portadaJuego">
+          <a class="boton lleno" id="btnJugar">▶ INICIAR NIEVE ROJA</a>
+          <p class="nota">Usa teclado y ratón. Pulsa <b>Esc</b> para pausar. Recomendado: Chrome o Edge en una computadora. La primera carga descarga unos 250 MB; ten paciencia. ¿Va lento? Descarga la versión de Windows.</p>
         </div>
       </div>
       <div class="acciones">
         <a class="boton" id="btnPantalla">⛶ Pantalla completa</a>
         <a class="boton" id="btnWin" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/Nieve_Roja.zip">⬇ Descargar para Windows (.zip)</a>
         <a class="boton" id="btnInstr">📜 Cómo se juega</a>
-        <a class="boton" href="docs/Instrucciones_Nieve_Roja.txt" download>⬇ Descargar instrucciones (.txt)</a>
       </div>
     </div>
   </section>
 
-  <!-- 5. GDD -->
-  <section id="gdd">
-    <div class="cont" style="text-align:center">
+  <!-- CONTROLES Y REQUISITOS -->
+  <section id="controles">
+    <div class="cont">
+      <div class="centro aparece"><h2>Controles y requisitos</h2><p class="sub">Las teclas se pueden cambiar en el menú <b>Controles</b> del juego.</p></div>
+      <div class="pestanas filtros" id="pestJug"><button class="activo" data-j="1">Jugador 1</button><button data-j="2">Jugador 2 (pantalla dividida)</button></div>
+      <table class="tabla aparece" id="tabla1">
+        <tr><th>Acción</th><th>Teclado y ratón</th><th>Mando</th></tr>
+        <tr><td>Moverse</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Stick izquierdo</td></tr>
+        <tr><td>Mirar</td><td>Ratón</td><td>Stick derecho</td></tr>
+        <tr><td>Correr</td><td><kbd>Shift</kbd></td><td>Presionar stick izquierdo</td></tr>
+        <tr><td>Saltar (doble salto en el aire)</td><td><kbd>Espacio</kbd></td><td>A / ✕</td></tr>
+        <tr><td>Agacharse</td><td><kbd>Ctrl</kbd> o <kbd>C</kbd></td><td>B / ○</td></tr>
+        <tr><td>Interactuar (recoger, abrir, leer)</td><td><kbd>E</kbd></td><td>X / □</td></tr>
+        <tr><td>Encender / apagar linterna</td><td><kbd>F</kbd></td><td>Cruceta arriba</td></tr>
+        <tr><td>Disparar / golpear</td><td>Clic izquierdo</td><td>Gatillo derecho</td></tr>
+        <tr><td>Apuntar</td><td>Clic derecho</td><td>Gatillo izquierdo</td></tr>
+        <tr><td>Recargar / cambiar pila</td><td><kbd>R</kbd></td><td>Y / △</td></tr>
+        <tr><td>Manos · Linterna · Pistola · Hacha</td><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> o rueda del ratón</td><td>Cruceta izquierda / RB</td></tr>
+        <tr><td>Modo de disparo (pistola, metralleta, escopeta)</td><td><kbd>B</kbd></td><td>LB</td></tr>
+        <tr><td>Botiquín / vendas</td><td><kbd>H</kbd></td><td>Cruceta abajo</td></tr>
+        <tr><td>Cámara (primera / tercera persona)</td><td><kbd>V</kbd>, <kbd>+</kbd> / <kbd>-</kbd></td><td>Presionar stick derecho</td></tr>
+        <tr><td>Mapa · Ver controles · Soltar objeto</td><td><kbd>M</kbd> · <kbd>Tab</kbd> · <kbd>G</kbd></td><td>Select</td></tr>
+        <tr><td>Pausa / guardar</td><td><kbd>Esc</kbd></td><td>Start</td></tr>
+      </table>
+      <table class="tabla aparece" id="tabla2" style="display:none">
+        <tr><th>Acción</th><th>Teclado (lado derecho)</th><th>Mando</th></tr>
+        <tr><td>Moverse</td><td><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></td><td>Stick izquierdo</td></tr>
+        <tr><td>Mirar</td><td><kbd>Num 8</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd></td><td>Stick derecho</td></tr>
+        <tr><td>Correr · Agacharse</td><td><kbd>Shift der.</kbd> · <kbd>Ctrl der.</kbd></td><td>Stick izq. · B / ○</td></tr>
+        <tr><td>Saltar</td><td><kbd>Num 0</kbd></td><td>A / ✕</td></tr>
+        <tr><td>Interactuar</td><td><kbd>Enter</kbd></td><td>X / □</td></tr>
+        <tr><td>Linterna</td><td><kbd>Num .</kbd></td><td>Cruceta arriba</td></tr>
+        <tr><td>Disparar · Apuntar</td><td><kbd>Num +</kbd> · <kbd>Num -</kbd></td><td>Gatillos</td></tr>
+        <tr><td>Recargar · Botiquín</td><td><kbd>Num 9</kbd> · <kbd>Num 3</kbd></td><td>Y / △ · Cruceta abajo</td></tr>
+        <tr><td>Manos · Linterna · Pistola · Hacha</td><td><kbd>Num 1</kbd><kbd>Num 2</kbd><kbd>Num 7</kbd><kbd>Num /</kbd></td><td>RB</td></tr>
+        <tr><td>Modo de disparo · Mapa</td><td><kbd>Alt der.</kbd> · <kbd>Inicio</kbd></td><td>LB · Select</td></tr>
+        <tr><td>Pausa</td><td><kbd>Retroceso</kbd></td><td>Start</td></tr>
+      </table>
+      <div class="req aparece">
+        <div class="caja"><h3>🌐 Jugar en el navegador</h3><ul><li>Chrome o Edge actualizado, en computadora</li><li>8 GB de RAM recomendados</li><li>Conexión estable (la primera carga baja unos 250 MB)</li><li>Teclado y ratón, o un mando</li></ul></div>
+        <div class="caja"><h3>💻 Versión para Windows</h3><ul><li>Windows 10 u 11 de 64 bits</li><li>Procesador de 4 núcleos y 8 GB de RAM</li><li>Tarjeta gráfica compatible con DirectX 11</li><li>Unos 2 GB libres en disco</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GDD -->
+  <section id="gdd" class="alt">
+    <div class="cont centro aparece">
       <h2>Documento de diseño (GDD)</h2>
-      <p>El Game Design Document completo del juego: historia, personajes, mecánicas, controles y arquitectura técnica.</p>
+      <p class="sub">Historia, personajes, mecánicas, controles y arquitectura técnica del juego.</p>
       <div class="acciones">
         <a class="boton" id="btnGdd">👁 Ver el GDD</a>
         <a class="boton" href="docs/GDD_Nieve_Roja_Final.pdf" download>⬇ Descargar PDF</a>
         <a class="boton" href="docs/GDD_Nieve_Roja_Final.docx" download>⬇ Descargar Word</a>
+        <a class="boton" href="docs/Instrucciones_Nieve_Roja.txt" download>⬇ Instrucciones (.txt)</a>
       </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="cont">
+      <div class="centro aparece"><h2>Equipo</h2><p class="sub">Ingeniería de Sistemas Informáticos · Game Developer · UNIVALLE 2026</p></div>
+      <div class="equipo aparece">
+        <div class="miembro"><div class="ini">M</div><b>Mariela Neyza Ibañez Flores</b><span>Desarrollo y diseño</span></div>
+        <div class="miembro"><div class="ini">N</div><b>Nayely Lesly Cuellar Limachi</b><span>Desarrollo y diseño</span></div>
+        <div class="miembro"><div class="ini">S</div><b>Sarahi Cecilia Vargas Gironda</b><span>Desarrollo y diseño</span></div>
+      </div>
+      <p class="centro nota" style="margin:26px auto 0">Docente: Ing. Soria Garcia Grover · Paralelo “C”</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="cont">
+    <div class="logo">Nieve Roja</div>
     <p><b>© 2026 Universidad Privada del Valle (UNIVALLE)</b> – Materia Game Developer. Todos los derechos reservados.</p>
-    <p>Sarahi Cecilia Vargas Gironda · Nayely Lesly Cuellar Limachi · Mariela Neyza Ibañez Flores</p>
+    <p>Mariela Neyza Ibañez Flores · Nayely Lesly Cuellar Limachi · Sarahi Cecilia Vargas Gironda</p>
   </div>
 </footer>
 
 <!-- Ventanas -->
 <dialog id="dlgTrailer" style="max-width:1000px">
-  <div class="cab"><h3>Tráiler</h3><button class="cerrar" data-cerrar>×</button></div>
+  <div class="cab"><h3>Tráiler</h3><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
   <video id="videoGrande" controls playsinline preload="none" poster="img/poster.jpg" style="width:100%;display:block;background:#000"><source src="trailer.mp4" type="video/mp4"></video>
 </dialog>
 <dialog id="dlgInstr">
-  <div class="cab"><h3>Cómo se juega</h3><button class="cerrar" data-cerrar>×</button></div>
+  <div class="cab"><h3>Cómo se juega</h3><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
   <pre id="txtInstr">Cargando…</pre>
 </dialog>
 <dialog id="dlgGdd" style="max-width:1100px">
-  <div class="cab"><h3>GDD – Nieve Roja</h3><button class="cerrar" data-cerrar>×</button></div>
+  <div class="cab"><h3>GDD – Nieve Roja</h3><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
   <iframe class="visor" id="visorGdd" title="GDD Nieve Roja"></iframe>
 </dialog>
+<dialog id="visorImg">
+  <div class="cab"><h3 id="visorTit">Galería</h3><button class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
+  <img id="visorFoto" alt="">
+</dialog>
 
-<script type="text/plain" id="instrTexto">NIEVE ROJA - INSTRUCCIONES DEL JUEGO
-====================================
+<script type="text/plain" id="instrTexto">NIEVE ROJA - CÓMO SE JUEGA
+==========================
 
 OBJETIVO
 El auto se quedó sin gasolina en Hollow Pines. Escapa de Stay Myers.
-  Ruta 1: granero (linterna y llave de la casa) -> casa (llave del garaje,
-          cuarto del fondo) -> garaje (bidón de gasolina) -> carga el auto y huye.
-  Ruta 2: mata a Stay Myers. En el Nivel 2 sal de la casa, llega al auto y
-          atropella a 2 payasos en la carretera.
+  Final A: granero (linterna y llave de la casa) -> casa (llave del garaje)
+           -> garaje (bidón de gasolina) -> carga el auto y huye.
+  Final B: mata a Stay Myers. En el Nivel 2 sal de la casa, llega al auto y
+           atropella a 2 payasos en la carretera. Si ya no quedan payasos
+           para atropellar, huye en el auto.
 El objetivo actual aparece arriba a la izquierda y el mapa (M) marca adónde ir.
 
-CONTROLES (JUGADOR 1, se pueden cambiar en el menú Controles)
-  Moverse ................ W A S D
-  Mirar .................. Ratón
-  Correr ................. Shift izquierdo
-  Saltar / doble salto ... Espacio (otra vez en el aire)
-  Agacharse .............. Ctrl izquierdo
-  Interactuar ............ E
-  Linterna ............... F
-  Disparar / golpear ..... Clic izquierdo
-  Apuntar ................ Clic derecho
-  Recargar / cambiar pila  R
-  Botiquín / vendas ...... H
-  Manos/Linterna/Pistola/Hacha  1 / 2 / 3 / 4
-  Cambiar arma ........... Q
-  Modo de disparo ........ B (pistola / metralleta / escopeta)
-  Soltar objeto .......... G
-  Mapa ................... M
-  Ver controles .......... O
-  Cámara ................. Rueda del ratón (hasta primera persona)
-  Pausa / guardar ........ Esc
+CONTROLES DEL JUGADOR 1 (se pueden cambiar en el menú Controles)
+  Moverse ........................ W A S D
+  Mirar .......................... Ratón
+  Correr ......................... Shift
+  Saltar / doble salto ........... Espacio
+  Agacharse ...................... Ctrl o C
+  Interactuar .................... E
+  Linterna ....................... F
+  Disparar / golpear ............. Clic izquierdo
+  Apuntar ........................ Clic derecho
+  Recargar / cambiar pila ........ R
+  Botiquín / vendas .............. H
+  Manos / Linterna / Pistola / Hacha  1 / 2 / 3 / 4 (o rueda del ratón)
+  Modo de disparo ................ B (pistola / metralleta / escopeta)
+  Cámara ......................... V, + y -
+  Mapa / Ver controles / Soltar .. M / Tab / G
+  Pausa / guardar ................ Esc
 
 JUGADOR 2 (pantalla dividida): flechas + teclado numérico, o un mando.
 
 CONSEJOS
 - La linterna se debilita al gastar la pila: busca pilas.
 - Los candados se rompen con un disparo o con el hacha (hace ruido).
-- El hacha aturde al payaso; 4 hachazos lo matan.
+- Si Stay entra a la casa, escóndete en un armario y no hagas ruido.
 - Guarda la partida desde la pausa (Esc).
 
 (c) 2026 Universidad Privada del Valle (UNIVALLE) - Game Developer
-Sarahi Cecilia Vargas Gironda · Nayely Lesly Cuellar Limachi · Mariela Neyza Ibañez Flores
+Mariela Neyza Ibañez Flores · Nayely Lesly Cuellar Limachi · Sarahi Cecilia Vargas Gironda
 </script>
 <script>
-  // Sonido del tráiler
-  const video=document.getElementById('video'), bs=document.getElementById('btnSonido');
+  const $=id=>document.getElementById(id);
+  // Barra de navegación
+  const nav=$('nav'); addEventListener('scroll',()=>nav.classList.toggle('solida',scrollY>40),{passive:true});
+  $('menuBtn').onclick=()=>$('menu').classList.toggle('abierto');
+  document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>$('menu').classList.remove('abierto')));
+
+  // Sonido del tráiler de portada
+  const video=$('video'), bs=$('btnSonido');
   bs.onclick=()=>{video.muted=!video.muted; if(!video.muted) video.play(); bs.textContent=video.muted?'🔇 Activar sonido':'🔊 Silenciar';};
   video.addEventListener('error',()=>bs.style.display='none',true);
 
-  // ---- Juego ----
-  const marco=document.getElementById('marco');
-  let iniciado=false;
+  // Juego en la página
+  const marco=$('marco'); let iniciado=false;
   function iniciarJuego(){
     if(iniciado) return; iniciado=true;
-    video.pause();                       // el tráiler se pausa para dejar recursos al juego
+    video.pause(); $('videoGameplay').pause();
     const f=document.createElement('iframe');
     f.src='juego/index.html'; f.allow='fullscreen; autoplay; gamepad; pointer-lock'; f.title='Nieve Roja';
-    document.getElementById('portada').remove(); marco.appendChild(f); f.focus();
+    $('portadaJuego').remove(); marco.appendChild(f); f.focus();
   }
-  document.getElementById('btnJugar').onclick=iniciarJuego;
-  document.getElementById('btnJugarYa').addEventListener('click',()=>setTimeout(iniciarJuego,400)); // baja a la sección y arranca
-  document.getElementById('btnPantalla').onclick=()=>{
-    iniciarJuego();
-    const fs=marco.requestFullscreen||marco.webkitRequestFullscreen;
-    if(fs){fs.call(marco);} else alert('Tu navegador no permite pantalla completa aquí. Usa Chrome o Edge en una computadora.');
-  };
+  $('btnJugar').onclick=iniciarJuego;
+  $('btnJugarYa').addEventListener('click',()=>setTimeout(iniciarJuego,500));
+  $('btnPantalla').onclick=()=>{ iniciarJuego(); const fs=marco.requestFullscreen||marco.webkitRequestFullscreen;
+    if(fs) fs.call(marco); else alert('Tu navegador no permite pantalla completa aquí. Usa Chrome o Edge en una computadora.'); };
 
-  // ---- Ventanas ----
-  const abrir=id=>document.getElementById(id).showModal();
+  // Ventanas
+  const abrir=id=>$(id).showModal();
   document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
   document.querySelectorAll('dialog').forEach(d=>{
     d.addEventListener('click',e=>{if(e.target===d)d.close();});
-    d.addEventListener('close',()=>{const v=d.querySelector('video'); if(v)v.pause(); if(d.id==='dlgGdd')document.getElementById('visorGdd').src='about:blank';});
+    d.addEventListener('close',()=>{const v=d.querySelector('video'); if(v)v.pause(); if(d.id==='dlgGdd')$('visorGdd').src='about:blank';});
   });
-  document.getElementById('btnTrailer').onclick=()=>{
-    const g=document.getElementById('videoGrande'); video.pause(); abrir('dlgTrailer'); g.currentTime=0; g.play().catch(()=>{});
-  };
-  document.getElementById('btnInstr').onclick=()=>{
-    document.getElementById('txtInstr').textContent=document.getElementById('instrTexto').textContent.trim();
-    abrir('dlgInstr');
-  };
-  document.getElementById('btnGdd').onclick=()=>{
+  $('btnTrailer').onclick=()=>{ const g=$('videoGrande'); video.pause(); abrir('dlgTrailer'); g.currentTime=0; g.play().catch(()=>{}); };
+  $('btnInstr').onclick=()=>{ $('txtInstr').textContent=$('instrTexto').textContent.trim(); abrir('dlgInstr'); };
+  $('btnGdd').onclick=()=>{
     if(navigator.pdfViewerEnabled===false || /Android|iPhone|iPad/i.test(navigator.userAgent)){ window.open('docs/GDD_Nieve_Roja_Final.pdf','_blank'); return; }
-    document.getElementById('visorGdd').src='docs/GDD_Nieve_Roja_Final.pdf'; abrir('dlgGdd');
+    $('visorGdd').src='docs/GDD_Nieve_Roja_Final.pdf'; abrir('dlgGdd');
   };
+  $('videoGameplay').addEventListener('play',()=>video.pause());
+
+  // Galería: filtros y visor
+  document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#filtros button').forEach(x=>x.classList.remove('activo')); b.classList.add('activo');
+    document.querySelectorAll('#gal figure').forEach(f=>f.classList.toggle('oculto',b.dataset.f!=='todo'&&f.dataset.c!==b.dataset.f));
+  });
+  document.querySelectorAll('#gal figure').forEach(f=>f.onclick=()=>{ $('visorFoto').src=f.querySelector('img').src; $('visorTit').textContent=f.querySelector('figcaption').textContent; abrir('visorImg'); });
+
+  // Controles: jugador 1 / 2
+  document.querySelectorAll('#pestJug button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#pestJug button').forEach(x=>x.classList.remove('activo')); b.classList.add('activo');
+    $('tabla1').style.display=b.dataset.j==='1'?'':'none'; $('tabla2').style.display=b.dataset.j==='2'?'':'none';
+  });
+
+  // Aparición suave al bajar
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.aparece').forEach(el=>io.observe(el));
 
   // Nieve
-  const c=document.getElementById('nieve'), x=c.getContext('2d'); let copos=[];
+  const c=$('nieve'), x=c.getContext('2d'); let copos=[];
   function tam(){c.width=innerWidth;c.height=innerHeight;copos=Array.from({length:Math.min(160,innerWidth/8)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.2+.6,v:Math.random()*.8+.3,d:Math.random()*.6-.3}));}
   addEventListener('resize',tam); tam();
   (function caer(){x.clearRect(0,0,c.width,c.height); x.fillStyle='rgba(255,255,255,.8)';

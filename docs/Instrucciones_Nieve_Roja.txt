@@ -1,42 +1,40 @@
-NIEVE ROJA - INSTRUCCIONES DEL JUEGO
-====================================
+﻿NIEVE ROJA - CÓMO SE JUEGA
+==========================
 
 OBJETIVO
 El auto se quedó sin gasolina en Hollow Pines. Escapa de Stay Myers.
-  Ruta 1: granero (linterna y llave de la casa) -> casa (llave del garaje,
-          cuarto del fondo) -> garaje (bidón de gasolina) -> carga el auto y huye.
-  Ruta 2: mata a Stay Myers. En el Nivel 2 sal de la casa, llega al auto y
-          atropella a 2 payasos en la carretera.
+  Final A: granero (linterna y llave de la casa) -> casa (llave del garaje)
+           -> garaje (bidón de gasolina) -> carga el auto y huye.
+  Final B: mata a Stay Myers. En el Nivel 2 sal de la casa, llega al auto y
+           atropella a 2 payasos en la carretera. Si ya no quedan payasos
+           para atropellar, huye en el auto.
 El objetivo actual aparece arriba a la izquierda y el mapa (M) marca adónde ir.
 
-CONTROLES (JUGADOR 1, se pueden cambiar en el menú Controles)
-  Moverse ................ W A S D
-  Mirar .................. Ratón
-  Correr ................. Shift izquierdo
-  Saltar / doble salto ... Espacio (otra vez en el aire)
-  Agacharse .............. Ctrl izquierdo
-  Interactuar ............ E
-  Linterna ............... F
-  Disparar / golpear ..... Clic izquierdo
-  Apuntar ................ Clic derecho
-  Recargar / cambiar pila  R
-  Botiquín / vendas ...... H
-  Manos/Linterna/Pistola/Hacha  1 / 2 / 3 / 4
-  Cambiar arma ........... Q
-  Modo de disparo ........ B (pistola / metralleta / escopeta)
-  Soltar objeto .......... G
-  Mapa ................... M
-  Ver controles .......... O
-  Cámara ................. Rueda del ratón (hasta primera persona)
-  Pausa / guardar ........ Esc
+CONTROLES DEL JUGADOR 1 (se pueden cambiar en el menú Controles)
+  Moverse ........................ W A S D
+  Mirar .......................... Ratón
+  Correr ......................... Shift
+  Saltar / doble salto ........... Espacio
+  Agacharse ...................... Ctrl o C
+  Interactuar .................... E
+  Linterna ....................... F
+  Disparar / golpear ............. Clic izquierdo
+  Apuntar ........................ Clic derecho
+  Recargar / cambiar pila ........ R
+  Botiquín / vendas .............. H
+  Manos / Linterna / Pistola / Hacha  1 / 2 / 3 / 4 (o rueda del ratón)
+  Modo de disparo ................ B (pistola / metralleta / escopeta)
+  Cámara ......................... V, + y -
+  Mapa / Ver controles / Soltar .. M / Tab / G
+  Pausa / guardar ................ Esc
 
 JUGADOR 2 (pantalla dividida): flechas + teclado numérico, o un mando.
 
 CONSEJOS
 - La linterna se debilita al gastar la pila: busca pilas.
 - Los candados se rompen con un disparo o con el hacha (hace ruido).
-- El hacha aturde al payaso; 4 hachazos lo matan.
+- Si Stay entra a la casa, escóndete en un armario y no hagas ruido.
 - Guarda la partida desde la pausa (Esc).
 
 (c) 2026 Universidad Privada del Valle (UNIVALLE) - Game Developer
-Sarahi Cecilia Vargas Gironda · Nayely Lesly Cuellar Limachi · Mariela Neyza Ibañez Flores
+Mariela Neyza Ibañez Flores · Nayely Lesly Cuellar Limachi · Sarahi Cecilia Vargas Gironda
