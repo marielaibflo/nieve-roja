@@ -1,224 +1,119 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nieve Roja – Videojuego de terror</title>
-<meta name="description" content="Nieve Roja: videojuego de terror y supervivencia. Juega en el navegador o descárgalo para Windows.">
-<meta property="og:title" content="Nieve Roja">
-<meta property="og:description" content="Una noche. Un bosque. Algo que sonríe en la oscuridad.">
-<meta property="og:image" content="img/poster.jpg">
-<meta name="theme-color" content="#07080b">
-<link rel="icon" href="juego/TemplateData/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nieve Roja — Juego de terror</title><link rel="icon" href="juego/TemplateData/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{--rojo:#b3121c;--rojo2:#ff2a36;--negro:#07080b;--panel:#11131a;--texto:#e8e6e3;--gris:#9a9aa3}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--negro);color:var(--texto);font-family:'Lora',Georgia,serif;line-height:1.6}
-  #nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
-  header,main,footer{position:relative;z-index:2}
-
-  /* Portada */
-  .portada{position:relative;height:100vh;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#000}
-  .portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
-  .portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 30%,rgba(0,0,0,.85) 100%),linear-gradient(transparent 60%,var(--negro))}
-  .contenido{position:relative;z-index:2;padding:0 20px}
-  h1{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(64px,12vw,160px);margin:0;color:var(--rojo2);letter-spacing:4px;line-height:1;text-shadow:0 0 20px rgba(255,0,0,.5),0 5px 0 #3a0004}
-  .lema{font-style:italic;font-size:clamp(16px,2vw,21px);margin:8px 0 30px;color:#ddd}
-  .principales{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .boton{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:2px solid var(--rojo);background:rgba(120,0,8,.35);color:#fff;text-decoration:none;font:600 15px 'Lora',serif;letter-spacing:.5px;cursor:pointer;border-radius:4px;transition:.2s}
-  .boton:hover{background:var(--rojo);box-shadow:0 0 18px rgba(255,30,40,.5)}
-  .boton.lleno{background:var(--rojo)}
-  .boton svg{width:17px;height:17px;flex:none}
-  .secundarios{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:26px}
-  .chico{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #3a1418;background:rgba(10,10,14,.65);color:#ccc;font:14px 'Lora',serif;cursor:pointer;border-radius:4px;text-decoration:none;transition:.2s}
-  .chico:hover{color:#fff;border-color:var(--rojo)}
-  .chico svg{width:14px;height:14px}
-  .sonido{position:absolute;top:18px;right:18px;z-index:3}
-
-  /* Juego */
-  section{padding:70px 20px}
-  .cont{max-width:1100px;margin:0 auto;text-align:center}
-  h2{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(38px,5vw,54px);color:var(--rojo2);margin:0 0 6px;letter-spacing:2px}
-  .sub{color:var(--gris);margin:0 0 26px}
-  .marco{position:relative;width:100%;aspect-ratio:16/9;background:#000 url(img/poster.jpg) center/cover;border:2px solid var(--rojo);box-shadow:0 0 40px rgba(255,0,20,.3)}
-  .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .marco .cargar{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.55)}
-  .nota{color:var(--gris);font-size:13px;margin:0}
-  .fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
-
-  /* Descargas */
-  .descargas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
-  .descarga{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--panel);border:1px solid #2a1013;color:#fff;text-decoration:none;text-align:left;border-radius:4px;transition:.2s}
-  .descarga:hover{border-color:var(--rojo);background:#170b0e}
-  .descarga svg{width:22px;height:22px;color:var(--rojo2);flex:none}
-  .descarga b{display:block;font-size:15px}
-  .descarga span{color:var(--gris);font-size:13px}
-  .aviso{color:var(--gris);font-size:13px;margin-top:14px}
-
-  footer{text-align:center;color:#666;font-size:13px;padding:26px 0 34px}
-
-  /* Ventanas */
-  dialog{max-width:860px;width:calc(100% - 32px);background:var(--panel);color:var(--texto);border:1px solid var(--rojo);padding:0;border-radius:4px}
-  dialog::backdrop{background:rgba(0,0,0,.85)}
-  .cab{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #2a1013}
-  .cab h3{margin:0;font-family:'Creepster',cursive;font-weight:400;font-size:28px;color:var(--rojo2);letter-spacing:1px}
-  .cerrar{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
-  .cuerpo{padding:18px 20px;max-height:75vh;overflow:auto}
-  .cuerpo p{margin:0 0 12px}
-  .pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .pj img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border:1px solid #2a1013}
-  .pj b{display:block;color:#fff;margin-top:6px}
-  .pj span{color:var(--gris);font-size:13px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px}
-  td,th{padding:7px 10px;border-bottom:1px solid #241418;text-align:left}
-  th{color:#fff;background:#1d0a0e}
-  kbd{display:inline-block;padding:1px 7px;border:1px solid #555;border-bottom-width:2px;border-radius:3px;background:#1c1e26;font:12.5px Consolas,monospace;color:#fff}
-  .equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
-  .equipo div{background:#0c0d12;border:1px solid #2a1013;padding:18px 10px;border-radius:4px}
-  .equipo i{display:flex;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--rojo);font:normal 24px 'Creepster',cursive;color:#fff;background:#1a0306}
-  .equipo b{display:block;font-size:15px}
-  .equipo span{color:var(--gris);font-size:13px}
-  video.dlg{width:100%;display:block;background:#000}
-  @media(max-width:700px){.pjs,.equipo{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<canvas id="nieve" aria-hidden="true"></canvas>
-
-<!-- SVG de íconos -->
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
-  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9v6l5-3z"/></symbol>
-  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M6 10h1m3 0h1m3 0h1m3 0h1M7 14h10"/></symbol>
-  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M2 20c0-3 3-5 6-5s6 2 6 5m-1-5c1-.6 2.4-1 4-1 3 0 5 2 5 5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></symbol>
-  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.5 1.3L21 21v-8.4h-9.5zm0-15.5v7.2H21V3z"/></symbol>
-  <symbol id="i-full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
-  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M16 9a4 4 0 0 1 0 6"/></symbol>
-</svg>
-
-<header class="portada">
-  <video id="video" autoplay muted loop playsinline poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video>
-  <button class="chico sonido" id="btnSonido"><svg><use href="#i-sound"/></svg><span>Sonido</span></button>
-  <div class="contenido">
-    <h1>Nieve Roja</h1>
-    <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
-    <div class="principales">
-      <a class="boton lleno" href="#jugar" id="btnJugarYa"><svg><use href="#i-play"/></svg>Jugar en el navegador</a>
-      <a class="boton" href="#descargas"><svg><use href="#i-win"/></svg>Descargar para Windows</a>
-      <a class="boton" data-abrir="dlgTrailer"><svg><use href="#i-film"/></svg>Tráiler</a>
-    </div>
-    <div class="secundarios">
-      <a class="chico" data-abrir="dlgHistoria"><svg><use href="#i-book"/></svg>Historia</a>
-      <a class="chico" data-abrir="dlgPersonajes"><svg><use href="#i-user"/></svg>Personajes</a>
-      <a class="chico" href="galeria.html" target="_blank" rel="noopener"><svg><use href="#i-img"/></svg>Galería</a>
-      <a class="chico" data-abrir="dlgGameplay"><svg><use href="#i-film"/></svg>Gameplay</a>
-      <a class="chico" data-abrir="dlgControles"><svg><use href="#i-key"/></svg>Controles</a>
-      <a class="chico" data-abrir="dlgEquipo"><svg><use href="#i-team"/></svg>Equipo</a>
-    </div>
-  </div>
-</header>
-
+:root{--r:#c8141e;--bg:#07080c;--p:#11131a;--t:#e8e8ee;--m:#9aa0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a0a0d 0,var(--bg) 60%);color:var(--t);font-family:Inter,system-ui,sans-serif}
+header{text-align:center;padding:34px 16px 18px}
+h1{font-family:Creepster,serif;font-size:clamp(56px,9vw,120px);color:var(--r);margin:0;letter-spacing:4px;text-shadow:0 0 30px #c8141e88}
+.sub{color:var(--m);letter-spacing:3px;text-transform:uppercase;font-size:14px;margin-top:4px}
+main{max-width:1200px;margin:0 auto;padding:0 18px}
+.marco{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #2a2d38;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px #000}
+.marco video,.marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fs{position:absolute;right:12px;top:12px;z-index:3;background:#000a;color:#fff;border:1px solid #fff4;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+h2{font-family:Creepster,serif;color:var(--r);font-size:38px;letter-spacing:2px;margin:40px 0 14px;text-align:center}
+.grande{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:26px 14px;border-radius:14px;border:1px solid #3a1418;background:linear-gradient(160deg,#2a0b0f,#120708);color:#fff;font-size:22px;font-weight:800;cursor:pointer;text-decoration:none;transition:.2s;letter-spacing:1px}
+.btn small{font-size:13px;font-weight:400;color:#c9b3b5;letter-spacing:0}
+.btn:hover{transform:translateY(-3px);border-color:var(--r);box-shadow:0 10px 30px #c8141e44}
+.btn.prim{background:linear-gradient(160deg,#c8141e,#6e0a10);border-color:#e33}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.card{background:var(--p);border:1px solid #23262f;border-radius:14px;padding:18px;text-align:center}
+.card h3{margin:0 0 6px;font-size:18px}.card p{color:var(--m);font-size:13px;margin:0 0 12px;min-height:34px}
+.mini{display:inline-block;margin:3px;padding:10px 16px;border-radius:9px;background:#1d2029;border:1px solid #333847;color:#fff;text-decoration:none;font-weight:600;cursor:pointer;font-size:14px}
+.mini.r{background:var(--r);border-color:var(--r)}.mini:hover{filter:brightness(1.2)}
+.nota{color:var(--m);font-size:12px;margin-top:8px}
+footer{margin-top:60px;border-top:1px solid #22252e;padding:26px 16px;text-align:center;color:var(--m);font-size:14px;line-height:1.7}
+footer b{color:var(--t)}
+dialog{width:min(1100px,94vw);max-height:90vh;border:1px solid #3a1418;border-radius:16px;background:#0d0e13f5;color:var(--t);padding:0;box-shadow:0 30px 90px #000}
+dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#0d0e13;border-bottom:1px solid #22252e;z-index:2}
+.dh h3{font-family:Creepster,serif;color:var(--r);font-size:32px;margin:0;letter-spacing:2px}
+.x{background:none;border:1px solid #444;color:#fff;border-radius:8px;font-size:20px;width:40px;height:40px;cursor:pointer}
+.db{padding:20px;overflow:auto}
+.intro{font-size:17px;line-height:1.6;text-align:center;max-width:820px;margin:0 auto 18px}
+.lug{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lug figure{margin:0;background:var(--p);border-radius:12px;overflow:hidden;border:1px solid #23262f}
+.lug img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.lug figcaption{padding:10px 12px;font-size:14px;color:var(--m);line-height:1.45}
+.lug b{display:block;font-family:Creepster,serif;color:var(--r);font-size:22px;letter-spacing:1px;font-weight:400}
+.pers{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc{background:var(--p);border:1px solid #23262f;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;text-align:center}
+.pc:hover{border-color:var(--r);transform:translateY(-3px)}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.pc div{padding:10px;font-weight:700}
+.perfil{display:none;grid-template-columns:260px 1fr;gap:22px;margin-top:20px;background:var(--p);border:1px solid #3a1418;border-radius:14px;padding:18px}
+.perfil img{width:100%;border-radius:10px}.perfil h4{font-family:Creepster,serif;color:var(--r);font-size:34px;margin:0}
+.perfil .rol{color:#e6b3b6;font-weight:600;margin:4px 0 10px}.perfil p{line-height:1.6;color:#cfd2da}
+.visor{width:100%;height:75vh;border:0;background:#fff;border-radius:8px}
+pre{white-space:pre-wrap;font-size:14px;line-height:1.55;background:#08090c;padding:16px;border-radius:10px}
+.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.eq div{background:var(--p);border:1px solid #23262f;border-radius:12px;padding:22px}
+@media(max-width:800px){.grande,.res,.lug,.pers,.eq{grid-template-columns:1fr 1fr}.perfil{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>NIEVE ROJA</h1><div class="sub">Juego de terror en tercera persona · Unity 6</div></header>
 <main>
-  <section id="jugar">
-    <div class="cont">
-      <h2>Juega ahora</h2>
-      <p class="sub">Directo en tu navegador, sin instalar nada.</p>
-      <div class="marco" id="marco">
-        <div class="cargar" id="portadaJuego">
-          <a class="boton lleno" id="btnJugar"><svg><use href="#i-play"/></svg>Iniciar Nieve Roja</a>
-          <p class="nota">Chrome o Edge en computadora · teclado y ratón · primera carga ≈ 250 MB</p>
-        </div>
-      </div>
-      <div class="fila"><a class="chico" id="btnPantalla"><svg><use href="#i-full"/></svg>Pantalla completa</a></div>
-    </div>
-  </section>
+<div class="marco" id="mt"><button class="fs" onclick="fsc('vt')">⛶ Pantalla completa</button>
+<video id="vt" src="trailer.mp4" poster="img/portada_trailer.jpg" controls playsinline preload="metadata"></video></div>
 
-  <section id="descargas" style="padding-top:20px">
-    <div class="cont">
-      <h2>Descargas</h2>
-      <div class="descargas">
-        <a class="descarga" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/Nieve.Roja.zip"><svg><use href="#i-win"/></svg><div><b>Juego para Windows</b><span>.zip · 199 MB</span></div></a>
-        <a class="descarga" href="docs/GDD_Nieve_Roja_Final.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><div><b>GDD</b><span>Documento de diseño · PDF</span></div></a>
-        <a class="descarga" href="docs/GDD_Nieve_Roja_Final.docx" download><svg><use href="#i-doc"/></svg><div><b>GDD editable</b><span>Word · .docx</span></div></a>
-        <a class="descarga" href="docs/Instrucciones_Nieve_Roja.txt" download><svg><use href="#i-down"/></svg><div><b>Instrucciones</b><span>Cómo se juega · .txt</span></div></a>
-      </div>
-      <p class="aviso">Windows puede mostrar «Windows protegió su PC» porque el juego no tiene firma digital: pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
-    </div>
-  </section>
+<div class="grande">
+<button class="btn" onclick="abrir('dHist')">📜 HISTORIA<small>Lugares y origen del terror</small></button>
+<button class="btn prim" onclick="abrir('dJuego')">▶ JUGAR EN EL NAVEGADOR<small>Sin instalar nada · PC de escritorio</small></button>
+<button class="btn" onclick="abrir('dPers')">🎭 PERSONAJES<small>Perfil de cada personaje</small></button>
+</div>
+
+<div class="res">
+<div class="card"><h3>📘 GDD</h3><p>Documento de diseño del juego (PDF)</p>
+<a class="mini" onclick="verGdd()">Ver</a><a class="mini r" href="docs/GDD_Nieve_Roja_Final.pdf" download>Descargar</a></div>
+<div class="card"><h3>🎮 Instrucciones</h3><p>Controles, objetivos y consejos</p>
+<a class="mini" onclick="verIns()">Ver</a><a class="mini r" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar</a></div>
+<div class="card"><h3>🪟 Juego para Windows</h3><p>Ejecutable completo (.zip, 199 MB)</p>
+<a class="mini r" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/NieveRoja_Ejecutable_Final.zip">Descargar</a>
+<div class="nota">Descomprime y abre «Nieve Roja.exe». Si aparece «Windows protegió su PC»: Más información → Ejecutar de todas formas.</div></div>
+<div class="card"><h3>👥 Equipo</h3><p>Integrantes del proyecto</p><a class="mini" onclick="abrir('dEq')">Ver</a></div>
+</div>
 </main>
+<footer><b>NIEVE ROJA</b> — Proyecto Final de Game Development<br>
+Mariela Neyza Ibañez Flores · Nayely Lesly Cuellar Limachi · Sarahi Cecilia Vargas Gironda<br>
+Universidad Privada del Valle (UNIVALLE) · Ingeniería de Sistemas<br>© 2026 Nieve Roja. Todos los derechos reservados.</footer>
 
-<footer>© 2026 Universidad Privada del Valle · Game Developer</footer>
+<dialog id="dHist"><div class="dh"><h3>Historia</h3><button class="x" onclick="cerrar(this)">✕</button></div><div class="db">
+<p class="intro">Halloween en Hollow Pines. Valeria y Luciano solo querían divertirse en la feria… hasta que el fuego y un payaso enmascarado convirtieron la noche en una cacería sobre la nieve.</p>
+<div class="lug">
+<figure><img src="img/galeria/comic_historia_1.jpg" alt="Feria"><figcaption><b>La feria</b>La Feria de Halloween: luces, juegos y risas. Aquí empieza todo y aparecen los primeros payasos.</figcaption></figure>
+<figure><img src="img/galeria/comic_historia_2.jpg" alt="Incendio"><figcaption><b>El incendio</b>Una hoguera se sale de control. Entre el caos, Stay elige a sus víctimas.</figcaption></figure>
+<figure><img src="img/galeria/carretera.jpg" alt="Carretera"><figcaption><b>La carretera</b>Huyendo en la nieve, los protagonistas cruzan la carretera oscura rodeada de pinos.</figcaption></figure>
+<figure><img src="img/galeria/granero.jpg" alt="Granero"><figcaption><b>El granero</b>Refugio con vendas en el altillo y ventanas para escapar. Los payasos rodean la cerca.</figcaption></figure>
+<figure><img src="img/galeria/casa.jpg" alt="Casa"><figcaption><b>La casa</b>Fotos y notas narradas revelan el pasado de la familia y el origen de Stay.</figcaption></figure>
+<figure><img src="img/galeria/comic_historia_4.jpg" alt="Garaje"><figcaption><b>El garaje</b>El vehículo es la última salida: en el Nivel 2 hay que escapar a toda velocidad.</figcaption></figure>
+</div></div></dialog>
 
-<!-- Ventanas -->
-<dialog id="dlgTrailer" style="max-width:1000px"><div class="cab"><h3>Tráiler</h3><button class="cerrar" data-cerrar>×</button></div>
-  <video class="dlg" controls playsinline preload="none" poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video></dialog>
-<dialog id="dlgGameplay" style="max-width:1000px"><div class="cab"><h3>Gameplay</h3><button class="cerrar" data-cerrar>×</button></div>
-  <video class="dlg" controls playsinline preload="none" poster="img/gameplay_poster.jpg"><source src="gameplay.mp4" type="video/mp4"></video></dialog>
-<dialog id="dlgHistoria"><div class="cab"><h3>Historia</h3><button class="cerrar" data-cerrar>×</button></div>
-  <div class="cuerpo">
-    <p>Hace años, una chispa incendió la feria de Halloween de Hollow Pines. Stay Myers lo perdió todo, se puso una máscara de payaso y desde entonces caza a quien cruza su cerca.</p>
-    <p>Esta noche, el auto de Valeria y Luciano se queda sin gasolina frente a su reja. <b>Busca la gasolina y huye… o enfréntalo.</b></p>
-  </div></dialog>
-<dialog id="dlgPersonajes"><div class="cab"><h3>Personajes</h3><button class="cerrar" data-cerrar>×</button></div>
-  <div class="cuerpo"><div class="pjs">
-    <div class="pj"><img src="img/personajes/valeria.jpg" alt="Valeria" loading="lazy"><b>Valeria</b><span>Protagonista · Jugador 1</span></div>
-    <div class="pj"><img src="img/personajes/luciano.jpg" alt="Luciano" loading="lazy"><b>Luciano</b><span>Protagonista · Jugador 2</span></div>
-    <div class="pj"><img src="img/personajes/stay.jpg" alt="Stay Myers" loading="lazy"><b>Stay Myers</b><span>El payaso del hacha</span></div>
-  </div></div></dialog>
-<dialog id="dlgControles"><div class="cab"><h3>Controles</h3><button class="cerrar" data-cerrar>×</button></div>
-  <div class="cuerpo"><table>
-    <tr><th>Acción</th><th>Teclado y ratón</th></tr>
-    <tr><td>Moverse · Correr</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>Shift</kbd></td></tr>
-    <tr><td>Saltar · Agacharse</td><td><kbd>Espacio</kbd> · <kbd>Ctrl</kbd></td></tr>
-    <tr><td>Interactuar · Linterna</td><td><kbd>E</kbd> · <kbd>F</kbd></td></tr>
-    <tr><td>Disparar · Apuntar</td><td>Clic izquierdo · Clic derecho</td></tr>
-    <tr><td>Recargar · Curarse</td><td><kbd>R</kbd> · <kbd>H</kbd></td></tr>
-    <tr><td>Manos · Linterna · Pistola · Hacha</td><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> o rueda</td></tr>
-    <tr><td>Modo de disparo · Cámara</td><td><kbd>B</kbd> · <kbd>V</kbd></td></tr>
-    <tr><td>Mapa · Pausa</td><td><kbd>M</kbd> · <kbd>Esc</kbd></td></tr>
-  </table>
-  <p class="nota" style="margin-top:12px">Jugador 2 (pantalla dividida): flechas y teclado numérico, o un mando. Las teclas se cambian en el menú Controles del juego.</p></div></dialog>
-<dialog id="dlgEquipo"><div class="cab"><h3>Equipo</h3><button class="cerrar" data-cerrar>×</button></div>
-  <div class="cuerpo">
-    <div class="equipo">
-      <div><i>M</i><b>Mariela Neyza Ibañez Flores</b></div>
-      <div><i>N</i><b>Nayely Lesly Cuellar Limachi</b></div>
-      <div><i>S</i><b>Sarahi Cecilia Vargas Gironda</b></div>
-    </div>
-    <p class="nota" style="text-align:center;margin-top:14px">Ingeniería de Sistemas Informáticos · Game Developer · UNIVALLE 2026 · Docente: Ing. Soria Garcia Grover</p>
-  </div></dialog>
+<dialog id="dPers"><div class="dh"><h3>Personajes</h3><button class="x" onclick="cerrar(this)">✕</button></div><div class="db">
+<div class="pers" id="pl"></div><div class="perfil" id="pf"><img id="pfi" alt=""><div><h4 id="pfn"></h4><div class="rol" id="pfr"></div><p id="pfd"></p></div></div>
+</div></dialog>
+
+<dialog id="dJuego"><div class="dh"><h3>Jugar</h3><div><button class="mini" onclick="fsc('fj')">⛶ Pantalla completa</button> <button class="x" onclick="cerrar(this)">✕</button></div></div><div class="db">
+<div class="marco" id="mj"></div><p class="nota">Juego WebGL para navegador de escritorio (Chrome o Edge recomendado). La primera carga puede tardar unos minutos. Haz clic dentro del juego para usar el ratón.</p></div></dialog>
+
+<dialog id="dGdd"><div class="dh"><h3>GDD</h3><div><a class="mini r" href="docs/GDD_Nieve_Roja_Final.pdf" download>Descargar PDF</a> <button class="x" onclick="cerrar(this)">✕</button></div></div><div class="db"><iframe class="visor" id="vg" title="GDD"></iframe></div></dialog>
+<dialog id="dIns"><div class="dh"><h3>Instrucciones</h3><div><a class="mini r" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar</a> <button class="x" onclick="cerrar(this)">✕</button></div></div><div class="db"><pre id="ti">Cargando…</pre></div></dialog>
+<dialog id="dEq"><div class="dh"><h3>Equipo</h3><button class="x" onclick="cerrar(this)">✕</button></div><div class="db">
+<div class="eq"><div><b>Mariela Neyza Ibañez Flores</b></div><div><b>Nayely Lesly Cuellar Limachi</b></div><div><b>Sarahi Cecilia Vargas Gironda</b></div></div>
+<p class="intro" style="margin-top:18px">Universidad Privada del Valle (UNIVALLE) · Game Development · 2026</p></div></dialog>
 
 <script>
-  const $=id=>document.getElementById(id), video=$('video');
-  $('btnSonido').onclick=()=>{video.muted=!video.muted; if(!video.muted)video.play(); $('btnSonido').querySelector('span').textContent=video.muted?'Sonido':'Silenciar';};
-  // Ventanas
-  document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>{ const d=$(b.dataset.abrir); d.showModal(); const v=d.querySelector('video'); if(v){video.pause(); v.play().catch(()=>{});} });
-  document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-  document.querySelectorAll('dialog').forEach(d=>{ d.addEventListener('click',e=>{if(e.target===d)d.close();}); d.addEventListener('close',()=>{const v=d.querySelector('video'); if(v)v.pause();}); });
-  // Juego
-  const marco=$('marco'); let iniciado=false;
-  function iniciar(){ if(iniciado)return; iniciado=true; video.pause();
-    const f=document.createElement('iframe'); f.src='juego/index.html'; f.allow='fullscreen; autoplay; gamepad; pointer-lock'; f.title='Nieve Roja';
-    $('portadaJuego').remove(); marco.appendChild(f); f.focus(); }
-  $('btnJugar').onclick=iniciar;
-  $('btnJugarYa').addEventListener('click',()=>setTimeout(iniciar,500));
-  $('btnPantalla').onclick=()=>{ iniciar(); const fs=marco.requestFullscreen||marco.webkitRequestFullscreen; if(fs)fs.call(marco); };
-  // Nieve
-  const c=$('nieve'),x=c.getContext('2d'); let p=[];
-  function tam(){c.width=innerWidth;c.height=innerHeight;p=Array.from({length:Math.min(120,innerWidth/10)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,v:Math.random()*.7+.3,d:Math.random()*.5-.25}));}
-  addEventListener('resize',tam); tam();
-  (function caer(){x.clearRect(0,0,c.width,c.height); x.fillStyle='rgba(255,255,255,.75)';
-    for(const q of p){q.y+=q.v;q.x+=q.d; if(q.y>c.height){q.y=-4;q.x=Math.random()*c.width;} x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();}
-    requestAnimationFrame(caer);})();
-</script>
-</body>
-</html>
+const P=[
+{n:'Valeria',f:'img/personajes/valeria.jpg',r:'Protagonista jugable',d:'Joven valiente que asiste a la feria con Luciano. Modelada por el equipo; puede correr, saltar, disparar, usar la linterna y conducir para escapar de los payasos.'},
+{n:'Luciano',f:'img/personajes/luciano.jpg',r:'Protagonista jugable',d:'Compañero de Valeria y segundo personaje elegible (también en modo 2 jugadores). Modelado por el equipo; protege a Valeria y busca la salida de Hollow Pines.'},
+{n:'Stay',f:'img/personajes/stay.jpg',r:'Antagonista · Jefe final',d:'Payaso enmascarado que provoca el incendio de la feria. Persigue al jugador con inteligencia artificial (NavMesh) y tiene su propia barra de vida en el HUD.'},
+{n:'La familia',f:'img/personajes/familia.jpg',r:'Pasado oculto',d:'Sus fotos y cartas en la casa, narradas con voz, revelan qué ocurrió antes de aquella noche y por qué Stay regresó.'}];
+const pl=document.getElementById('pl');
+P.forEach(p=>{const c=document.createElement('div');c.className='pc';c.innerHTML=`<img src="${p.f}" alt="${p.n}"><div>${p.n}</div>`;c.onclick=()=>{pfi.src=p.f;pfn.textContent=p.n;pfr.textContent=p.r;pfd.textContent=p.d;pf.style.display='grid';pf.scrollIntoView({behavior:'smooth'})};pl.appendChild(c)});
+function abrir(id){const d=document.getElementById(id);d.showModal();if(id=='dJuego'&&!document.getElementById('fj')){const f=document.createElement('iframe');f.id='fj';f.src='juego/index.html';f.allow='fullscreen; autoplay; gamepad; pointer-lock';f.title='Nieve Roja';mj.appendChild(f)}}
+function cerrar(b){const d=b.closest('dialog');d.close();if(d.id=='dJuego')mj.innerHTML=''}
+function fsc(id){const e=document.getElementById(id);if(e)(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}
+function verGdd(){vg.src='docs/GDD_Nieve_Roja_Final.pdf';abrir('dGdd')}
+function verIns(){fetch('docs/Instrucciones_Nieve_Roja.txt').then(r=>r.text()).then(t=>ti.textContent=t).catch(()=>ti.textContent='No se pudo cargar.');abrir('dIns')}
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)cerrar(d.querySelector('.x'))}));
+document.getElementById('vt').addEventListener('play',()=>{},{once:true});
+</script></body></html>
