@@ -107,6 +107,9 @@
   .calidad{display:flex;gap:6px;justify-content:center;margin-top:10px;font:14px 'Lora',serif;color:var(--gris);align-items:center}
   .calidad button{font:600 14px 'Lora',serif;color:#fff;background:rgba(40,4,8,.6);border:1px solid #5a1a20;border-radius:4px;padding:6px 14px;cursor:pointer}
   .calidad button.on{background:var(--rojo);border-color:var(--rojo2)}
+  .tq{width:100%;border-collapse:collapse;font:16px 'Lora',serif}
+  .tq th{background:#7a0f18;color:#fff;text-align:left;padding:10px 14px}
+  .tq td{padding:10px 14px;border-bottom:1px solid #2a2d38}
   footer.pie{text-align:center;padding:40px 16px;color:var(--gris);font:15px 'Lora',serif;line-height:1.8}
 </style>
 </head>
@@ -131,8 +134,6 @@
     <button class="ico" data-abre="dlgHistoria"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Historia</button>
     <button class="ico" data-abre="dlgPersonajes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 016 5"/></svg>Personajes</button>
     <button class="ico" data-abre="dlgControles"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Controles</button>
-    <button class="ico" data-abre="dlgInstr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Cómo jugar</button>
-    <button class="ico" data-abre="dlgGdd"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>GDD</button>
     <button class="ico" data-abre="dlgEquipo"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M7 20a5 5 0 0110 0M1.5 18a3.5 3.5 0 015-3M22.5 18a3.5 3.5 0 00-5-3"/></svg>Equipo</button>
   </nav>
 </main>
@@ -305,11 +306,10 @@ CONSEJOS
 <dialog id="dlgEquipo" style="width:min(720px,calc(100% - 24px))">
   <div class="cab"><h2>Equipo</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
-    <div class="equipo">
-      <div><i>M</i><b>Mariela Neyza Ibañez Flores</b><span style="display:block;color:var(--gris);font-size:14px;margin-top:4px">Desarrollo y diseño</span></div>
-      <div><i>N</i><b>Nayely Lesly Cuellar Limachi</b><span style="display:block;color:var(--gris);font-size:14px;margin-top:4px">Diseño y modelado de Mayers</span></div>
-      <div><i>S</i><b>Sarahi Cecilia Vargas Gironda</b><span style="display:block;color:var(--gris);font-size:14px;margin-top:4px">Documentación GDD, entregables</span></div>
-    </div>
+    <table class="tq"><thead><tr><th>Integrante</th><th>Rol</th></tr></thead><tbody>
+      <tr><td>Mariela Neyza Ibañez Flores</td><td>Desarrollo y diseño</td></tr>
+      <tr><td>Nayely Lesly Cuellar Limachi</td><td>Diseño y modelado de Mayers</td></tr>
+      <tr><td>Sarahi Cecilia Vargas Gironda</td><td>Documentación GDD, entregables</td></tr></tbody></table>
     <p class="nota">Ingeniería de Sistemas Informáticos · Game Developer · UNIVALLE 2026<br>Docente: Ing. Soria Garcia Grover · Paralelo “C”</p>
   </div>
 </dialog>
