@@ -131,7 +131,12 @@
   <div class="pantalla"><a class="btn pc" onclick="pc('vGrande')">Pantalla completa</a><video id="vGrande" controls playsinline preload="metadata" poster="img/portada_trailer.jpg"><source src="trailer.mp4" type="video/mp4"></video></div></section>
 <section class="seccion" id="jugarAqui"><h2>Juega Nieve Roja</h2>
   <div class="pantalla" id="pJuego"><a class="btn pc" onclick="pc('fJuego')">Pantalla completa</a><div id="tapa" onclick="cargar()"><span class="btn lleno" style="font-size:26px;padding:22px 48px">Jugar ahora</span></div></div>
-  <p style="text-align:center;color:var(--gris);font:14px 'Lora',serif">Para navegador de escritorio (Chrome o Edge). La primera carga puede tardar unos minutos.</p></section>
+  <p style="text-align:center;color:var(--gris);font:14px 'Lora',serif">Para navegador de escritorio (Chrome o Edge). La primera carga puede tardar unos minutos.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:22px">
+    <a class="btn lleno" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/NieveRoja_Ejecutable_Final.zip">Descargar juego (Windows)</a>
+    <a class="btn" data-abre="dlgGdd">Ver GDD</a><a class="btn" href="docs/GDD_Nieve_Roja_Final.pdf" download>Descargar GDD</a>
+    <a class="btn" data-abre="dlgInstr">Ver instrucciones</a><a class="btn" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar instrucciones</a>
+  </div></section>
 <footer class="pie">Universidad Privada del Valle (UNIVALLE) · Game Development<br>© 2026 Nieve Roja. Todos los derechos reservados.</footer>
 <script>
 function pc(id){const e=document.getElementById(id);if(e)(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}
