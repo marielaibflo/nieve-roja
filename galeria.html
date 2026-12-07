@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería – Nieve Roja</title>
+<link rel="icon" href="juego/TemplateData/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#07080b;color:#e8e6e3;font-family:'Lora',Georgia,serif}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid #2a1013}
+  header a{color:#ccc;text-decoration:none;font-size:14px;border:1px solid #3a1418;padding:6px 12px;border-radius:4px}
+  header a:hover{border-color:#b3121c;color:#fff}
+  h1{font-family:'Creepster',cursive;font-weight:400;font-size:38px;color:#ff2a36;margin:0;letter-spacing:2px}
+  .filtros{display:flex;gap:6px;justify-content:center;padding:18px}
+  .filtros button{background:none;border:1px solid #3a1418;color:#ccc;padding:6px 14px;font:14px 'Lora',serif;border-radius:4px;cursor:pointer}
+  .filtros button.on,.filtros button:hover{background:#b3121c;border-color:#b3121c;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;padding:0 22px 30px;max-width:1300px;margin:0 auto}
+  figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in;border:1px solid #1e1013;background:#000}
+  figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  figure:hover img{transform:scale(1.05)}
+  figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .oculto{display:none}
+  #visor{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9}
+  #visor.on{display:flex}
+  #visor img{max-width:94vw;max-height:84vh;object-fit:contain}
+  #visor p{color:#ccc;margin:10px 0 0}
+  #visor button{position:absolute;background:none;border:0;color:#fff;font-size:40px;cursor:pointer;padding:10px 18px}
+  #cerrar{top:6px;right:8px}#ant{left:8px;top:45%}#sig{right:8px;top:45%}
+</style>
+</head>
+<body>
+<header><h1>Galería</h1><a href="index.html">← Volver al juego</a></header>
+<div class="filtros"><button class="on" data-f="todo">Todo</button><button data-f="juego">Juego</button><button data-f="comic">Cómics</button><button data-f="fotos">Fotos de la casa</button></div>
+<div class="grid" id="grid">
+  <figure data-c="juego"><img src="img/galeria/carretera.jpg" loading="lazy" alt=""><figcaption>La carretera nevada</figcaption></figure>
+  <figure data-c="juego"><img src="img/galeria/protagonistas.jpg" loading="lazy" alt=""><figcaption>Valeria y Luciano</figcaption></figure>
+  <figure data-c="juego"><img src="img/galeria/granero.jpg" loading="lazy" alt=""><figcaption>El granero</figcaption></figure>
+  <figure data-c="juego"><img src="img/galeria/granero_interior.jpg" loading="lazy" alt=""><figcaption>Dentro del granero</figcaption></figure>
+  <figure data-c="juego"><img src="img/galeria/casa.jpg" loading="lazy" alt=""><figcaption>La casa de Stay Myers</figcaption></figure>
+  <figure data-c="juego"><img src="img/personajes/familia.jpg" loading="lazy" alt=""><figcaption>Stay Myers y su familia de payasos</figcaption></figure>
+  <figure data-c="comic"><img src="img/galeria/comic_historia_1.jpg" loading="lazy" alt=""><figcaption>La feria de Halloween</figcaption></figure>
+  <figure data-c="comic"><img src="img/galeria/comic_historia_2.jpg" loading="lazy" alt=""><figcaption>El incendio</figcaption></figure>
+  <figure data-c="comic"><img src="img/galeria/comic_historia_3.jpg" loading="lazy" alt=""><figcaption>Sin gasolina</figcaption></figure>
+  <figure data-c="comic"><img src="img/galeria/comic_historia_4.jpg" loading="lazy" alt=""><figcaption>La reja</figcaption></figure>
+  <figure data-c="comic"><img src="img/galeria/comic_nivel2_2.jpg" loading="lazy" alt=""><figcaption>La familia de payasos</figcaption></figure>
+  <figure data-c="comic"><img src="img/galeria/comic_final_2.jpg" loading="lazy" alt=""><figcaption>Esperando a su próxima víctima</figcaption></figure>
+  <figure data-c="fotos"><img src="img/galeria/foto_1.jpg" loading="lazy" alt=""><figcaption>La familia Myers</figcaption></figure>
+  <figure data-c="fotos"><img src="img/galeria/foto_2.jpg" loading="lazy" alt=""><figcaption>La feria de Hollow Pines</figcaption></figure>
+  <figure data-c="fotos"><img src="img/galeria/foto_3.jpg" loading="lazy" alt=""><figcaption>Periódico del condado</figcaption></figure>
+  <figure data-c="fotos"><img src="img/galeria/foto_4.jpg" loading="lazy" alt=""><figcaption>La maldición</figcaption></figure>
+  <figure data-c="fotos"><img src="img/galeria/foto_5.jpg" loading="lazy" alt=""><figcaption>El taller</figcaption></figure>
+</div>
+<div id="visor"><button id="cerrar" aria-label="Cerrar">×</button><button id="ant" aria-label="Anterior">‹</button><img id="vimg" alt=""><p id="vtxt"></p><button id="sig" aria-label="Siguiente">›</button></div>
+<script>
+  const figs=[...document.querySelectorAll('figure')], v=document.getElementById('visor'); let i=0;
+  const vis=()=>figs.filter(f=>!f.classList.contains('oculto'));
+  function ver(f){ const l=vis(); i=l.indexOf(f); document.getElementById('vimg').src=f.querySelector('img').src; document.getElementById('vtxt').textContent=f.querySelector('figcaption').textContent; v.classList.add('on'); }
+  figs.forEach(f=>f.onclick=()=>ver(f));
+  const mover=d=>{const l=vis(); ver(l[(i+d+l.length)%l.length]);};
+  document.getElementById('ant').onclick=e=>{e.stopPropagation();mover(-1);};
+  document.getElementById('sig').onclick=e=>{e.stopPropagation();mover(1);};
+  document.getElementById('cerrar').onclick=()=>v.classList.remove('on');
+  v.onclick=e=>{if(e.target===v)v.classList.remove('on');};
+  addEventListener('keydown',e=>{ if(!v.classList.contains('on'))return; if(e.key==='Escape')v.classList.remove('on'); if(e.key==='ArrowRight')mover(1); if(e.key==='ArrowLeft')mover(-1); });
+  document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.filtros button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    figs.forEach(f=>f.classList.toggle('oculto',b.dataset.f!=='todo'&&f.dataset.c!==b.dataset.f)); });
+</script>
+</body>
+</html>
