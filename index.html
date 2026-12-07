@@ -184,10 +184,10 @@ function cargar(){if(document.getElementById('fJuego'))return;const t=document.g
 <dialog id="dlgPersonajes">
   <div class="cab"><h2>Personajes</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
-    <div class="pjs">
-      <div class="pj"><img src="img/personajes/valeria.jpg" alt="Valeria" loading="lazy"><div><b>Valeria</b><span>Protagonista · Jugador 1</span></div></div>
-      <div class="pj"><img src="img/personajes/luciano.jpg" alt="Luciano" loading="lazy"><div><b>Luciano</b><span>Protagonista · Jugador 2</span></div></div>
-      <div class="pj"><img src="img/personajes/stay.jpg" alt="Stay Myers" loading="lazy"><div><b>Stay Myers</b><span>El payaso del hacha</span></div></div>
+    <p style="text-align:center;color:var(--gris);margin:0 0 12px">Haz clic en un personaje para ver su perfil.</p><div class="pjs">
+      <div class="pj"><img src="img/personajes/valeria.jpg" alt="Valeria" loading="lazy"><div><b>Valeria</b><span>Protagonista · Jugador 1</span><p class="perf" style="display:none;margin:8px 0 0;font:14px/1.55 Lora,serif;color:#d6d3d0"><b style="color:var(--rojo2)">Perfil:</b> Protagonista jugable · Jugador 1.<br>Cabello largo y negro, polera roja oscura, pantalón cargo negro y botas. Modelo 3D propio del equipo. Curiosa, observadora y valiente: no está preparada para un peligro real, pero no se rinde.</p></span></div></div>
+      <div class="pj"><img src="img/personajes/luciano.jpg" alt="Luciano" loading="lazy"><div><b>Luciano</b><span>Protagonista · Jugador 2</span><p class="perf" style="display:none;margin:8px 0 0;font:14px/1.55 Lora,serif;color:#d6d3d0"><b style="color:var(--rojo2)">Perfil:</b> Protagonista jugable · Jugador 2.<br>Cabello rubio, polera blanca, pantalón y zapatos negros. Modelo 3D propio del equipo. Es el personaje del jugador 2 en pantalla dividida o puede elegirse en modo de un jugador.</p></span></div></div>
+      <div class="pj"><img src="img/personajes/stay.jpg" alt="Stay Myers" loading="lazy"><div><b>Stay Myers</b><span>El payaso del hacha</span><p class="perf" style="display:none;margin:8px 0 0;font:14px/1.55 Lora,serif;color:#d6d3d0"><b style="color:var(--rojo2)">Perfil:</b> Antagonista principal · Jefe del Nivel 1.<br>Trabajador de la feria que perdió a su familia en el incendio. Traje oscuro, máscara de payaso y un hacha. Patrulla, escucha los ruidos, persigue al jugador y ataca. Matarlo abre el Nivel 2, donde aparecen ocho payasos de su familia.</p></span></div></div>
     </div>
   </div>
 </dialog>
@@ -362,5 +362,6 @@ CONSEJOS
     for(const p of copos){p.y+=p.v;p.x+=p.d;if(p.y>c.height){p.y=-4;p.x=Math.random()*c.width;}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
     requestAnimationFrame(caer);})();
 </script>
+<script>document.querySelectorAll(".pj").forEach(c=>{c.style.cursor="pointer";c.onclick=()=>{const p=c.querySelector(".perf");if(p)p.style.display=p.style.display=="none"?"block":"none"}})</script>
 </body>
 </html>
