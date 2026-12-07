@@ -20,7 +20,7 @@ Todo está listo en: Descargas\NieveRoja_Web\NieveRoja_Web
 
 3) SUBIR LA VERSIÓN PARA WINDOWS (.exe)
    - En GitHub: Releases > Draft a new release > Tag: v1.0
-   - Arrastra el archivo Descargas\Nieve_Roja.zip  (debe llamarse exactamente así)
+   - Arrastra el archivo Descargas\Nieve_Roja.zip  y RENÓMBRALO a  Nieve.Roja.zip  (con punto, así lo pide el botón de la página)
    - Publish release.
    - El botón "Descargar para Windows" de la página ya apunta a ese archivo.
 
