@@ -57,20 +57,23 @@ pre{white-space:pre-wrap;font-size:14px;line-height:1.55;background:#08090c;padd
 <video id="vt" src="trailer.mp4" poster="img/portada_trailer.jpg" controls playsinline preload="metadata"></video></div>
 
 <div class="grande">
-<button class="btn" onclick="abrir('dHist')">📜 HISTORIA<small>Lugares y origen del terror</small></button>
-<button class="btn prim" onclick="abrir('dJuego')">▶ JUGAR EN EL NAVEGADOR<small>Sin instalar nada · PC de escritorio</small></button>
-<button class="btn" onclick="abrir('dPers')">🎭 PERSONAJES<small>Perfil de cada personaje</small></button>
+<button class="btn" onclick="abrir('dHist')">HISTORIA<small>Lugares y origen del terror</small></button>
+<button class="btn prim" onclick="document.getElementById('jugar').scrollIntoView({behavior:'smooth'});cargarJuego()">▶ JUGAR EN EL NAVEGADOR<small>Sin instalar nada · PC de escritorio</small></button>
+<button class="btn" onclick="abrir('dPers')">PERSONAJES<small>Perfil de cada personaje</small></button>
 </div>
 
+<h2 id="jugar">Juega ahora</h2>
+<div class="marco" id="mj"><button class="fs" onclick="fsc('fj')">⛶ Pantalla completa</button>
+<div id="pj" onclick="cargarJuego()" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(#0008,#000c),url(img/portada_trailer.jpg) center/cover"><span class="btn prim" style="font-size:28px;padding:22px 40px">▶ JUGAR</span><p class="nota" style="color:#ddd">Navegador de escritorio (Chrome o Edge). La primera carga puede tardar unos minutos.</p></div></div>
 <div class="res">
-<div class="card"><h3>📘 GDD</h3><p>Documento de diseño del juego (PDF)</p>
+<div class="card"><h3>GDD</h3><p>Documento de diseño del juego (PDF)</p>
 <a class="mini" onclick="verGdd()">Ver</a><a class="mini r" href="docs/GDD_Nieve_Roja_Final.pdf" download>Descargar</a></div>
-<div class="card"><h3>🎮 Instrucciones</h3><p>Controles, objetivos y consejos</p>
+<div class="card"><h3>Instrucciones</h3><p>Controles, objetivos y consejos</p>
 <a class="mini" onclick="verIns()">Ver</a><a class="mini r" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar</a></div>
-<div class="card"><h3>🪟 Juego para Windows</h3><p>Ejecutable completo (.zip, 199 MB)</p>
+<div class="card"><h3>Juego para Windows</h3><p>Ejecutable completo (.zip, 199 MB)</p>
 <a class="mini r" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/NieveRoja_Ejecutable_Final.zip">Descargar</a>
 <div class="nota">Descomprime y abre «Nieve Roja.exe». Si aparece «Windows protegió su PC»: Más información → Ejecutar de todas formas.</div></div>
-<div class="card"><h3>👥 Equipo</h3><p>Integrantes del proyecto</p><a class="mini" onclick="abrir('dEq')">Ver</a></div>
+<div class="card"><h3>Equipo</h3><p>Integrantes del proyecto</p><a class="mini" onclick="abrir('dEq')">Ver</a></div>
 </div>
 </main>
 <footer><b>NIEVE ROJA</b> — Proyecto Final de Game Development<br>
@@ -92,8 +95,6 @@ Universidad Privada del Valle (UNIVALLE) · Ingeniería de Sistemas<br>© 2026 N
 <div class="pers" id="pl"></div><div class="perfil" id="pf"><img id="pfi" alt=""><div><h4 id="pfn"></h4><div class="rol" id="pfr"></div><p id="pfd"></p></div></div>
 </div></dialog>
 
-<dialog id="dJuego"><div class="dh"><h3>Jugar</h3><div><button class="mini" onclick="fsc('fj')">⛶ Pantalla completa</button> <button class="x" onclick="cerrar(this)">✕</button></div></div><div class="db">
-<div class="marco" id="mj"></div><p class="nota">Juego WebGL para navegador de escritorio (Chrome o Edge recomendado). La primera carga puede tardar unos minutos. Haz clic dentro del juego para usar el ratón.</p></div></dialog>
 
 <dialog id="dGdd"><div class="dh"><h3>GDD</h3><div><a class="mini r" href="docs/GDD_Nieve_Roja_Final.pdf" download>Descargar PDF</a> <button class="x" onclick="cerrar(this)">✕</button></div></div><div class="db"><iframe class="visor" id="vg" title="GDD"></iframe></div></dialog>
 <dialog id="dIns"><div class="dh"><h3>Instrucciones</h3><div><a class="mini r" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar</a> <button class="x" onclick="cerrar(this)">✕</button></div></div><div class="db"><pre id="ti">Cargando…</pre></div></dialog>
@@ -109,8 +110,9 @@ const P=[
 {n:'La familia',f:'img/personajes/familia.jpg',r:'Pasado oculto',d:'Sus fotos y cartas en la casa, narradas con voz, revelan qué ocurrió antes de aquella noche y por qué Stay regresó.'}];
 const pl=document.getElementById('pl');
 P.forEach(p=>{const c=document.createElement('div');c.className='pc';c.innerHTML=`<img src="${p.f}" alt="${p.n}"><div>${p.n}</div>`;c.onclick=()=>{pfi.src=p.f;pfn.textContent=p.n;pfr.textContent=p.r;pfd.textContent=p.d;pf.style.display='grid';pf.scrollIntoView({behavior:'smooth'})};pl.appendChild(c)});
-function abrir(id){const d=document.getElementById(id);d.showModal();if(id=='dJuego'&&!document.getElementById('fj')){const f=document.createElement('iframe');f.id='fj';f.src='juego/index.html';f.allow='fullscreen; autoplay; gamepad; pointer-lock';f.title='Nieve Roja';mj.appendChild(f)}}
-function cerrar(b){const d=b.closest('dialog');d.close();if(d.id=='dJuego')mj.innerHTML=''}
+function abrir(id){document.getElementById(id).showModal()}
+function cargarJuego(){if(document.getElementById('fj'))return;const p=document.getElementById('pj');if(p)p.remove();const f=document.createElement('iframe');f.id='fj';f.src='juego/index.html';f.allow='fullscreen; autoplay; gamepad; pointer-lock';f.title='Nieve Roja';mj.prepend(f)}
+function cerrar(b){const d=b.closest('dialog');d.close()}
 function fsc(id){const e=document.getElementById(id);if(e)(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}
 function verGdd(){vg.src='docs/GDD_Nieve_Roja_Final.pdf';abrir('dGdd')}
 function verIns(){fetch('docs/Instrucciones_Nieve_Roja.txt').then(r=>r.text()).then(t=>ti.textContent=t).catch(()=>ti.textContent='No se pudo cargar.');abrir('dIns')}
