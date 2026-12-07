@@ -4,220 +4,343 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nieve Roja – Videojuego de terror</title>
-<meta name="description" content="Nieve Roja: videojuego de terror y supervivencia. Juega en el navegador o descárgalo para Windows.">
+<meta name="description" content="Nieve Roja: videojuego de terror y supervivencia hecho en Unity. Juega en el navegador o descárgalo para Windows.">
 <meta property="og:title" content="Nieve Roja">
 <meta property="og:description" content="Una noche. Un bosque. Algo que sonríe en la oscuridad.">
 <meta property="og:image" content="img/poster.jpg">
-<meta name="theme-color" content="#07080b">
+<meta name="theme-color" content="#06070a">
 <link rel="icon" href="juego/TemplateData/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{--rojo:#b3121c;--rojo2:#ff2a36;--negro:#07080b;--panel:#11131a;--texto:#e8e6e3;--gris:#9a9aa3}
+  :root{--rojo:#b3121c;--rojo2:#ff2a36;--negro:#06070a;--panel:#0f1117;--texto:#e9e7e4;--gris:#9b9ba4}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--negro);color:var(--texto);font-family:'Lora',Georgia,serif;line-height:1.6}
+  html,body{height:100%}
+  body{margin:0;background:var(--negro);color:var(--texto);font-family:'Lora',Georgia,serif;overflow-x:hidden}
   #nieve{position:fixed;inset:0;pointer-events:none;z-index:1}
-  header,main,footer{position:relative;z-index:2}
+  img{max-width:100%;display:block}
 
-  /* Portada */
-  .portada{position:relative;height:100vh;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:#000}
-  .portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
-  .portada::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 30%,rgba(0,0,0,.85) 100%),linear-gradient(transparent 60%,var(--negro))}
-  .contenido{position:relative;z-index:2;padding:0 20px}
-  h1{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(64px,12vw,160px);margin:0;color:var(--rojo2);letter-spacing:4px;line-height:1;text-shadow:0 0 20px rgba(255,0,0,.5),0 5px 0 #3a0004}
-  .lema{font-style:italic;font-size:clamp(16px,2vw,21px);margin:8px 0 30px;color:#ddd}
-  .principales{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .boton{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border:2px solid var(--rojo);background:rgba(120,0,8,.35);color:#fff;text-decoration:none;font:600 15px 'Lora',serif;letter-spacing:.5px;cursor:pointer;border-radius:4px;transition:.2s}
-  .boton:hover{background:var(--rojo);box-shadow:0 0 18px rgba(255,30,40,.5)}
-  .boton.lleno{background:var(--rojo)}
-  .boton svg{width:17px;height:17px;flex:none}
-  .secundarios{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:26px}
-  .chico{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid #3a1418;background:rgba(10,10,14,.65);color:#ccc;font:14px 'Lora',serif;cursor:pointer;border-radius:4px;text-decoration:none;transition:.2s}
-  .chico:hover{color:#fff;border-color:var(--rojo)}
-  .chico svg{width:14px;height:14px}
-  .sonido{position:absolute;top:18px;right:18px;z-index:3}
+  /* Portada: lo único en pantalla */
+  .portada{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:80px 16px 120px}
+  .portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:0}
+  .portada::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 0%,rgba(0,0,0,.85) 85%)}
+  .portada>*{position:relative;z-index:2}
+  h1{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(68px,12vw,170px);line-height:.95;margin:0;color:var(--rojo2);letter-spacing:5px;text-shadow:0 0 24px rgba(255,0,0,.55),0 6px 0 #3a0004}
+  .lema{font-style:italic;color:#d6d3cf;font-size:clamp(16px,2vw,21px);margin:12px 0 34px}
+  .principales{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border:2px solid var(--rojo);background:rgba(110,0,8,.35);color:#fff;text-decoration:none;font:600 16px 'Lora',serif;letter-spacing:.5px;cursor:pointer;border-radius:4px;transition:.2s}
+  .btn:hover{background:var(--rojo);box-shadow:0 0 22px rgba(255,30,40,.55)}
+  .btn.lleno{background:var(--rojo)}
+  .btn svg{width:18px;height:18px}
+  .sonido{position:absolute;top:18px;right:18px;z-index:3;padding:8px 12px;font-size:13px;border-width:1px}
 
-  /* Juego */
-  section{padding:70px 20px}
-  .cont{max-width:1100px;margin:0 auto;text-align:center}
-  h2{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(38px,5vw,54px);color:var(--rojo2);margin:0 0 6px;letter-spacing:2px}
-  .sub{color:var(--gris);margin:0 0 26px}
-  .marco{position:relative;width:100%;aspect-ratio:16/9;background:#000 url(img/poster.jpg) center/cover;border:2px solid var(--rojo);box-shadow:0 0 40px rgba(255,0,20,.3)}
-  .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .marco .cargar{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.55)}
-  .nota{color:var(--gris);font-size:13px;margin:0}
-  .fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
-
-  /* Descargas */
-  .descargas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
-  .descarga{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--panel);border:1px solid #2a1013;color:#fff;text-decoration:none;text-align:left;border-radius:4px;transition:.2s}
-  .descarga:hover{border-color:var(--rojo);background:#170b0e}
-  .descarga svg{width:22px;height:22px;color:var(--rojo2);flex:none}
-  .descarga b{display:block;font-size:15px}
-  .descarga span{color:var(--gris);font-size:13px}
-  .aviso{color:var(--gris);font-size:13px;margin-top:14px}
-
-  footer{text-align:center;color:#666;font-size:13px;padding:26px 0 34px}
+  /* Barra de iconos pequeños */
+  .barra{position:absolute;left:0;right:0;bottom:26px;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:0 10px}
+  .ico{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;padding:9px 4px;background:rgba(10,11,16,.65);border:1px solid #2a1014;border-radius:6px;color:#ccc;font:13px 'Lora',serif;cursor:pointer;transition:.2s}
+  .ico svg{width:22px;height:22px;stroke:var(--rojo2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .ico:hover{color:#fff;border-color:var(--rojo);background:rgba(60,4,9,.75)}
+  footer{position:relative;z-index:2;text-align:center;color:#666;font-size:13px;padding:14px}
 
   /* Ventanas */
-  dialog{max-width:860px;width:calc(100% - 32px);background:var(--panel);color:var(--texto);border:1px solid var(--rojo);padding:0;border-radius:4px}
-  dialog::backdrop{background:rgba(0,0,0,.85)}
-  .cab{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #2a1013}
-  .cab h3{margin:0;font-family:'Creepster',cursive;font-weight:400;font-size:28px;color:var(--rojo2);letter-spacing:1px}
-  .cerrar{background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
-  .cuerpo{padding:18px 20px;max-height:75vh;overflow:auto}
-  .cuerpo p{margin:0 0 12px}
-  .pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .pj img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border:1px solid #2a1013}
-  .pj b{display:block;color:#fff;margin-top:6px}
-  .pj span{color:var(--gris);font-size:13px}
+  dialog{width:min(980px,calc(100% - 24px));max-height:92vh;background:var(--panel);color:var(--texto);border:1px solid var(--rojo);border-radius:8px;padding:0;box-shadow:0 0 60px rgba(255,0,0,.25);overflow:hidden}
+  dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(3px)}
+  dialog[open]{display:flex;flex-direction:column;animation:abre .25s ease}
+  @keyframes abre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .cab{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid #2a1014}
+  .cab h2{margin:0;font-family:'Creepster',cursive;font-weight:400;font-size:30px;color:var(--rojo2);letter-spacing:1px}
+  .x{background:none;border:0;color:#bbb;font-size:28px;cursor:pointer;line-height:1}
+  .x:hover{color:#fff}
+  .cuerpo{padding:20px;overflow:auto}
+  .grande{width:min(1280px,calc(100% - 24px))}
+  .marco{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .marco iframe,.marco video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .nota{color:var(--gris);font-size:14px;text-align:center;margin:12px auto 0;max-width:640px}
+  .aviso{background:#1a0b0e;border-left:3px solid var(--rojo);padding:12px 14px;font-size:14.5px;margin-top:16px}
+
+  .historia{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center}
+  .historia p{margin:0 0 12px;font-size:16.5px;line-height:1.65}
+  .pjs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .pj{background:#151720;border:1px solid #241014;border-radius:6px;overflow:hidden}
+  .pj img{aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%}
+  .pj div{padding:10px 12px}
+  .pj b{font-family:'Creepster',cursive;font-weight:400;font-size:24px;color:var(--rojo2);letter-spacing:1px}
+  .pj span{display:block;color:var(--gris);font-size:13.5px}
+  .filtros{display:flex;justify-content:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+  .filtros button{background:none;border:1px solid #4a161b;color:#ccc;padding:6px 14px;font:14px 'Lora',serif;cursor:pointer;border-radius:3px}
+  .filtros button.activo,.filtros button:hover{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+  .gal img{aspect-ratio:16/10;object-fit:cover;width:100%;cursor:zoom-in;border:1px solid #241014;transition:filter .2s}
+  .gal img:hover{filter:brightness(1.15)}
+  .gal img.oculto{display:none}
+  #fotoGrande img{max-height:78vh;width:100%;object-fit:contain;background:#000}
   table{width:100%;border-collapse:collapse;font-size:14.5px}
-  td,th{padding:7px 10px;border-bottom:1px solid #241418;text-align:left}
-  th{color:#fff;background:#1d0a0e}
-  kbd{display:inline-block;padding:1px 7px;border:1px solid #555;border-bottom-width:2px;border-radius:3px;background:#1c1e26;font:12.5px Consolas,monospace;color:#fff}
+  th{background:#2a070b;text-align:left;padding:8px 12px;font-weight:600}
+  td{padding:7px 12px;border-bottom:1px solid #1f1418}
+  kbd{display:inline-block;min-width:22px;text-align:center;padding:1px 6px;margin:1px;border:1px solid #555;border-bottom-width:2px;border-radius:4px;background:#1c1e26;font:12.5px Consolas,monospace}
+  .req{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:14px;color:#ccc}
+  .req div{background:#151720;border:1px solid #241014;padding:12px 14px;border-radius:6px}
+  .req b{color:#fff}
   .equipo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
-  .equipo div{background:#0c0d12;border:1px solid #2a1013;padding:18px 10px;border-radius:4px}
-  .equipo i{display:flex;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--rojo);font:normal 24px 'Creepster',cursive;color:#fff;background:#1a0306}
-  .equipo b{display:block;font-size:15px}
-  .equipo span{color:var(--gris);font-size:13px}
-  video.dlg{width:100%;display:block;background:#000}
-  @media(max-width:700px){.pjs,.equipo{grid-template-columns:1fr}}
+  .equipo div{background:#151720;border:1px solid #241014;border-radius:6px;padding:18px 10px}
+  .equipo i{display:flex;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--rojo);font:400 24px 'Creepster',cursive;font-style:normal;color:#fff;background:#2a070b}
+  .equipo b{display:block;font-size:15.5px}
+  .visor{width:100%;height:72vh;border:0;background:#fff}
+  pre{white-space:pre-wrap;margin:0;font:14px/1.5 Consolas,monospace;color:#ddd}
+
+  @media(max-width:760px){.historia,.req{grid-template-columns:1fr}.pjs,.equipo{grid-template-columns:1fr}.ico{width:72px;font-size:12px}.barra{position:relative;bottom:auto;margin-top:34px}.portada{padding-bottom:30px}}
+  @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="nieve" aria-hidden="true"></canvas>
 
-<!-- SVG de íconos -->
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
-  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 9v6l5-3z"/></symbol>
-  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M6 10h1m3 0h1m3 0h1m3 0h1M7 14h10"/></symbol>
-  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M2 20c0-3 3-5 6-5s6 2 6 5m-1-5c1-.6 2.4-1 4-1 3 0 5 2 5 5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></symbol>
-  <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.5 1.3L21 21v-8.4h-9.5zm0-15.5v7.2H21V3z"/></symbol>
-  <symbol id="i-full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
-  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M16 9a4 4 0 0 1 0 6"/></symbol>
-</svg>
-
-<header class="portada">
+<main class="portada">
   <video id="video" autoplay muted loop playsinline poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video>
-  <button class="chico sonido" id="btnSonido"><svg><use href="#i-sound"/></svg><span>Sonido</span></button>
-  <div class="contenido">
-    <h1>Nieve Roja</h1>
-    <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
-    <div class="principales">
-      <a class="boton lleno" href="#jugar" id="btnJugarYa"><svg><use href="#i-play"/></svg>Jugar en el navegador</a>
-      <a class="boton" href="#descargas"><svg><use href="#i-win"/></svg>Descargar para Windows</a>
-      <a class="boton" data-abrir="dlgTrailer"><svg><use href="#i-film"/></svg>Tráiler</a>
+  <button class="btn sonido" id="btnSonido">Activar sonido</button>
+
+  <h1>Nieve Roja</h1>
+  <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
+
+  <div class="principales">
+    <a class="btn lleno" data-abre="dlgJugar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Jugar en el navegador</a>
+    <a class="btn" data-abre="dlgDescargar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Descargar para Windows</a>
+    <a class="btn" data-abre="dlgTrailer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>Tráiler</a>
+  </div>
+
+  <nav class="barra" aria-label="Secciones">
+    <button class="ico" data-abre="dlgHistoria"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Historia</button>
+    <button class="ico" data-abre="dlgPersonajes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 016 5"/></svg>Personajes</button>
+    <button class="ico" data-abre="dlgGaleria"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Galería</button>
+    <button class="ico" data-abre="dlgGameplay"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/></svg>Gameplay</button>
+    <button class="ico" data-abre="dlgControles"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Controles</button>
+    <button class="ico" data-abre="dlgInstr"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Cómo jugar</button>
+    <button class="ico" data-abre="dlgGdd"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>GDD</button>
+    <button class="ico" data-abre="dlgEquipo"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M7 20a5 5 0 0110 0M1.5 18a3.5 3.5 0 015-3M22.5 18a3.5 3.5 0 00-5-3"/></svg>Equipo</button>
+  </nav>
+</main>
+<footer>© 2026 UNIVALLE · Game Developer</footer>
+
+<!-- JUGAR -->
+<dialog id="dlgJugar" class="grande">
+  <div class="cab"><h2>Nieve Roja</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo">
+    <div class="marco" id="marco"></div>
+    <div class="acciones"><a class="btn" id="btnPantalla">Pantalla completa</a></div>
+    <p class="nota">Chrome o Edge en computadora · teclado y ratón · la primera carga descarga unos 250 MB.</p>
+  </div>
+</dialog>
+
+<!-- DESCARGAR -->
+<dialog id="dlgDescargar" style="width:min(560px,calc(100% - 24px))">
+  <div class="cab"><h2>Descargar</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo" style="text-align:center">
+    <a class="btn lleno" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/NieveRoja_Ejecutable_Final.zip">Nieve Roja para Windows (.zip · 199 MB)</a>
+    <div class="aviso" style="text-align:left"><b>Al abrirlo:</b> descomprime el .zip y abre <b>Nieve Roja.exe</b>. Si Windows muestra “Windows protegió su PC”, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b> (sale porque el juego no tiene firma comercial).</div>
+    <p class="nota">Windows 10/11 de 64 bits · 8 GB de RAM · tarjeta gráfica con DirectX 11.</p>
+  </div>
+</dialog>
+
+<!-- TRÁILER -->
+<dialog id="dlgTrailer" class="grande">
+  <div class="cab"><h2>Tráiler</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo"><div class="marco"><video id="vTrailer" controls playsinline preload="none" poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video></div></div>
+</dialog>
+
+<!-- HISTORIA -->
+<dialog id="dlgHistoria">
+  <div class="cab"><h2>Historia</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo historia">
+    <div>
+      <p>Hace años, la feria de Halloween de Hollow Pines ardió en llamas. Stay Myers perdió a su familia y se puso la máscara de payaso.</p>
+      <p>Desde entonces, cada Halloween, quien cruza su cerca es su presa. Esta noche, el auto de Valeria y Luciano se quedó sin gasolina frente a su reja.</p>
+      <p style="color:#fff;font-style:italic">Busca la gasolina y huye… o enfréntalo.</p>
     </div>
-    <div class="secundarios">
-      <a class="chico" data-abrir="dlgHistoria"><svg><use href="#i-book"/></svg>Historia</a>
-      <a class="chico" data-abrir="dlgPersonajes"><svg><use href="#i-user"/></svg>Personajes</a>
-      <a class="chico" href="galeria.html" target="_blank" rel="noopener"><svg><use href="#i-img"/></svg>Galería</a>
-      <a class="chico" data-abrir="dlgGameplay"><svg><use href="#i-film"/></svg>Gameplay</a>
-      <a class="chico" data-abrir="dlgControles"><svg><use href="#i-key"/></svg>Controles</a>
-      <a class="chico" data-abrir="dlgEquipo"><svg><use href="#i-team"/></svg>Equipo</a>
+    <img src="img/galeria/comic_historia_2.jpg" alt="Cómic del incendio de la feria" loading="lazy">
+  </div>
+</dialog>
+
+<!-- PERSONAJES -->
+<dialog id="dlgPersonajes">
+  <div class="cab"><h2>Personajes</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo">
+    <div class="pjs">
+      <div class="pj"><img src="img/personajes/valeria.jpg" alt="Valeria" loading="lazy"><div><b>Valeria</b><span>Protagonista · Jugador 1</span></div></div>
+      <div class="pj"><img src="img/personajes/luciano.jpg" alt="Luciano" loading="lazy"><div><b>Luciano</b><span>Protagonista · Jugador 2</span></div></div>
+      <div class="pj"><img src="img/personajes/stay.jpg" alt="Stay Myers" loading="lazy"><div><b>Stay Myers</b><span>El payaso del hacha</span></div></div>
     </div>
   </div>
-</header>
+</dialog>
 
-<main>
-  <section id="jugar">
-    <div class="cont">
-      <h2>Juega ahora</h2>
-      <p class="sub">Directo en tu navegador, sin instalar nada.</p>
-      <div class="marco" id="marco">
-        <div class="cargar" id="portadaJuego">
-          <a class="boton lleno" id="btnJugar"><svg><use href="#i-play"/></svg>Iniciar Nieve Roja</a>
-          <p class="nota">Chrome o Edge en computadora · teclado y ratón · primera carga ≈ 250 MB</p>
-        </div>
-      </div>
-      <div class="fila"><a class="chico" id="btnPantalla"><svg><use href="#i-full"/></svg>Pantalla completa</a></div>
-    </div>
-  </section>
-
-  <section id="descargas" style="padding-top:20px">
-    <div class="cont">
-      <h2>Descargas</h2>
-      <div class="descargas">
-        <a class="descarga" href="https://github.com/marielaibflo/nieve-roja/releases/latest/download/Nieve.Roja.zip"><svg><use href="#i-win"/></svg><div><b>Juego para Windows</b><span>.zip · 199 MB</span></div></a>
-        <a class="descarga" href="docs/GDD_Nieve_Roja_Final.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><div><b>GDD</b><span>Documento de diseño · PDF</span></div></a>
-        <a class="descarga" href="docs/GDD_Nieve_Roja_Final.docx" download><svg><use href="#i-doc"/></svg><div><b>GDD editable</b><span>Word · .docx</span></div></a>
-        <a class="descarga" href="docs/Instrucciones_Nieve_Roja.txt" download><svg><use href="#i-down"/></svg><div><b>Instrucciones</b><span>Cómo se juega · .txt</span></div></a>
-      </div>
-      <p class="aviso">Windows puede mostrar «Windows protegió su PC» porque el juego no tiene firma digital: pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</p>
-    </div>
-  </section>
-</main>
-
-<footer>© 2026 Universidad Privada del Valle · Game Developer</footer>
-
-<!-- Ventanas -->
-<dialog id="dlgTrailer" style="max-width:1000px"><div class="cab"><h3>Tráiler</h3><button class="cerrar" data-cerrar>×</button></div>
-  <video class="dlg" controls playsinline preload="none" poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video></dialog>
-<dialog id="dlgGameplay" style="max-width:1000px"><div class="cab"><h3>Gameplay</h3><button class="cerrar" data-cerrar>×</button></div>
-  <video class="dlg" controls playsinline preload="none" poster="img/gameplay_poster.jpg"><source src="gameplay.mp4" type="video/mp4"></video></dialog>
-<dialog id="dlgHistoria"><div class="cab"><h3>Historia</h3><button class="cerrar" data-cerrar>×</button></div>
+<!-- GALERÍA -->
+<dialog id="dlgGaleria" class="grande">
+  <div class="cab"><h2>Galería</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
-    <p>Hace años, una chispa incendió la feria de Halloween de Hollow Pines. Stay Myers lo perdió todo, se puso una máscara de payaso y desde entonces caza a quien cruza su cerca.</p>
-    <p>Esta noche, el auto de Valeria y Luciano se queda sin gasolina frente a su reja. <b>Busca la gasolina y huye… o enfréntalo.</b></p>
-  </div></dialog>
-<dialog id="dlgPersonajes"><div class="cab"><h3>Personajes</h3><button class="cerrar" data-cerrar>×</button></div>
-  <div class="cuerpo"><div class="pjs">
-    <div class="pj"><img src="img/personajes/valeria.jpg" alt="Valeria" loading="lazy"><b>Valeria</b><span>Protagonista · Jugador 1</span></div>
-    <div class="pj"><img src="img/personajes/luciano.jpg" alt="Luciano" loading="lazy"><b>Luciano</b><span>Protagonista · Jugador 2</span></div>
-    <div class="pj"><img src="img/personajes/stay.jpg" alt="Stay Myers" loading="lazy"><b>Stay Myers</b><span>El payaso del hacha</span></div>
-  </div></div></dialog>
-<dialog id="dlgControles"><div class="cab"><h3>Controles</h3><button class="cerrar" data-cerrar>×</button></div>
-  <div class="cuerpo"><table>
-    <tr><th>Acción</th><th>Teclado y ratón</th></tr>
-    <tr><td>Moverse · Correr</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · <kbd>Shift</kbd></td></tr>
-    <tr><td>Saltar · Agacharse</td><td><kbd>Espacio</kbd> · <kbd>Ctrl</kbd></td></tr>
-    <tr><td>Interactuar · Linterna</td><td><kbd>E</kbd> · <kbd>F</kbd></td></tr>
-    <tr><td>Disparar · Apuntar</td><td>Clic izquierdo · Clic derecho</td></tr>
-    <tr><td>Recargar · Curarse</td><td><kbd>R</kbd> · <kbd>H</kbd></td></tr>
-    <tr><td>Manos · Linterna · Pistola · Hacha</td><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> o rueda</td></tr>
-    <tr><td>Modo de disparo · Cámara</td><td><kbd>B</kbd> · <kbd>V</kbd></td></tr>
-    <tr><td>Mapa · Pausa</td><td><kbd>M</kbd> · <kbd>Esc</kbd></td></tr>
-  </table>
-  <p class="nota" style="margin-top:12px">Jugador 2 (pantalla dividida): flechas y teclado numérico, o un mando. Las teclas se cambian en el menú Controles del juego.</p></div></dialog>
-<dialog id="dlgEquipo"><div class="cab"><h3>Equipo</h3><button class="cerrar" data-cerrar>×</button></div>
+    <div class="filtros" id="filtros"><button class="activo" data-f="todo">Todo</button><button data-f="juego">Juego</button><button data-f="comic">Cómics</button><button data-f="fotos">Fotos de la casa</button></div>
+    <div class="gal" id="gal">
+      <img data-c="juego" data-src="img/galeria/carretera.jpg" alt="La carretera nevada">
+      <img data-c="juego" data-src="img/galeria/protagonistas.jpg" alt="Valeria y Luciano">
+      <img data-c="juego" data-src="img/galeria/granero.jpg" alt="El granero">
+      <img data-c="juego" data-src="img/galeria/granero_interior.jpg" alt="Dentro del granero">
+      <img data-c="juego" data-src="img/galeria/casa.jpg" alt="La casa de Stay Myers">
+      <img data-c="juego" data-src="img/personajes/familia.jpg" alt="La familia de payasos">
+      <img data-c="comic" data-src="img/galeria/comic_historia_1.jpg" alt="Cómic: la feria">
+      <img data-c="comic" data-src="img/galeria/comic_historia_2.jpg" alt="Cómic: el incendio">
+      <img data-c="comic" data-src="img/galeria/comic_historia_3.jpg" alt="Cómic: sin gasolina">
+      <img data-c="comic" data-src="img/galeria/comic_historia_4.jpg" alt="Cómic: la reja">
+      <img data-c="comic" data-src="img/galeria/comic_nivel2_2.jpg" alt="Cómic: los payasos">
+      <img data-c="comic" data-src="img/galeria/comic_final_2.jpg" alt="Cómic: el final">
+      <img data-c="fotos" data-src="img/galeria/foto_1.jpg" alt="Foto: la familia Myers">
+      <img data-c="fotos" data-src="img/galeria/foto_2.jpg" alt="Foto: la feria">
+      <img data-c="fotos" data-src="img/galeria/foto_3.jpg" alt="Foto: el periódico">
+      <img data-c="fotos" data-src="img/galeria/foto_4.jpg" alt="Foto: la maldición">
+      <img data-c="fotos" data-src="img/galeria/foto_5.jpg" alt="Foto: el taller">
+    </div>
+  </div>
+</dialog>
+<dialog id="fotoGrande" class="grande">
+  <div class="cab"><h2 id="fotoTit" style="font-family:Lora,serif;font-size:18px;color:#ddd"></h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <img id="fotoImg" alt="">
+</dialog>
+
+<!-- GAMEPLAY -->
+<dialog id="dlgGameplay" class="grande">
+  <div class="cab"><h2>Gameplay</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo"><div class="marco"><video id="vGameplay" controls playsinline preload="none" poster="img/gameplay_poster.jpg"><source src="gameplay.mp4" type="video/mp4"></video></div></div>
+</dialog>
+
+<!-- CONTROLES -->
+<dialog id="dlgControles">
+  <div class="cab"><h2>Controles</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo">
+    <div class="filtros" id="pest"><button class="activo" data-j="1">Jugador 1</button><button data-j="2">Jugador 2</button></div>
+    <table id="t1">
+      <tr><th>Acción</th><th>Teclado y ratón</th><th>Mando</th></tr>
+      <tr><td>Moverse · Mirar</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · Ratón</td><td>Sticks</td></tr>
+      <tr><td>Correr · Saltar · Agacharse</td><td><kbd>Shift</kbd> · <kbd>Espacio</kbd> · <kbd>Ctrl</kbd></td><td>L3 · A · B</td></tr>
+      <tr><td>Interactuar</td><td><kbd>E</kbd></td><td>X</td></tr>
+      <tr><td>Linterna</td><td><kbd>F</kbd></td><td>Cruceta </td></tr>
+      <tr><td>Disparar · Apuntar</td><td>Clic izq. · Clic der.</td><td>RT · LT</td></tr>
+      <tr><td>Recargar · Botiquín</td><td><kbd>R</kbd> · <kbd>H</kbd></td><td>Y · Cruceta </td></tr>
+      <tr><td>Manos · Linterna · Pistola · Hacha</td><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> / rueda</td><td>RB</td></tr>
+      <tr><td>Modo de disparo · Cámara</td><td><kbd>B</kbd> · <kbd>V</kbd></td><td>LB · R3</td></tr>
+      <tr><td>Mapa · Pausa</td><td><kbd>M</kbd> · <kbd>Esc</kbd></td><td>Select · Start</td></tr>
+    </table>
+    <table id="t2" style="display:none">
+      <tr><th>Acción</th><th>Teclado (lado derecho)</th><th>Mando</th></tr>
+      <tr><td>Moverse · Mirar</td><td>Flechas · <kbd>Num 8</kbd><kbd>4</kbd><kbd>5</kbd><kbd>6</kbd></td><td>Sticks</td></tr>
+      <tr><td>Correr · Saltar</td><td><kbd>Shift der.</kbd> · <kbd>Num 0</kbd></td><td>L3 · A</td></tr>
+      <tr><td>Interactuar · Linterna</td><td><kbd>Enter</kbd> · <kbd>Num .</kbd></td><td>X · Cruceta </td></tr>
+      <tr><td>Disparar · Apuntar</td><td><kbd>Num +</kbd> · <kbd>Num -</kbd></td><td>RT · LT</td></tr>
+      <tr><td>Recargar · Botiquín</td><td><kbd>Num 9</kbd> · <kbd>Num 3</kbd></td><td>Y · Cruceta </td></tr>
+      <tr><td>Pausa</td><td><kbd>Retroceso</kbd></td><td>Start</td></tr>
+    </table>
+    <p class="nota">Las teclas se pueden cambiar en el menú Controles del juego.</p>
+    <div class="req"><div><b>Navegador:</b> Chrome o Edge en computadora, 8 GB de RAM.</div><div><b>Windows:</b> 10/11 de 64 bits, 8 GB de RAM, DirectX 11.</div></div>
+  </div>
+</dialog>
+
+<!-- CÓMO JUGAR -->
+<dialog id="dlgInstr">
+  <div class="cab"><h2>Cómo jugar</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo">
+    <pre>OBJETIVO
+• Final A: granero (linterna y llave) casa (llave del garaje)
+  garaje (gasolina) carga el auto y huye.
+• Final B: mata a Stay Myers. En el Nivel 2 llega al auto y
+  atropella a 2 payasos (si ya no quedan, huye en el auto).
+
+CONSEJOS
+• La linterna se gasta: busca pilas.
+• Los candados se rompen con un disparo o con el hacha.
+• Si Stay entra a la casa, escóndete en un armario.
+• Guarda la partida desde la pausa (Esc).</pre>
+    <div class="acciones"><a class="btn" href="docs/Instrucciones_Nieve_Roja.txt" download>Descargar instrucciones</a></div>
+  </div>
+</dialog>
+
+<!-- GDD -->
+<dialog id="dlgGdd" class="grande">
+  <div class="cab"><h2>Documento de diseño (GDD)</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
+  <div class="cuerpo">
+    <iframe class="visor" id="visorGdd" title="GDD Nieve Roja"></iframe>
+    <div class="acciones"><a class="btn" href="docs/GDD_Nieve_Roja_Final.pdf" download>PDF</a></div>
+  </div>
+</dialog>
+
+<!-- EQUIPO -->
+<dialog id="dlgEquipo" style="width:min(720px,calc(100% - 24px))">
+  <div class="cab"><h2>Equipo</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div>
   <div class="cuerpo">
     <div class="equipo">
       <div><i>M</i><b>Mariela Neyza Ibañez Flores</b></div>
       <div><i>N</i><b>Nayely Lesly Cuellar Limachi</b></div>
       <div><i>S</i><b>Sarahi Cecilia Vargas Gironda</b></div>
     </div>
-    <p class="nota" style="text-align:center;margin-top:14px">Ingeniería de Sistemas Informáticos · Game Developer · UNIVALLE 2026 · Docente: Ing. Soria Garcia Grover</p>
-  </div></dialog>
+    <p class="nota">Ingeniería de Sistemas Informáticos · Game Developer · UNIVALLE 2026<br>Docente: Ing. Soria Garcia Grover · Paralelo “C”</p>
+  </div>
+</dialog>
 
 <script>
   const $=id=>document.getElementById(id), video=$('video');
-  $('btnSonido').onclick=()=>{video.muted=!video.muted; if(!video.muted)video.play(); $('btnSonido').querySelector('span').textContent=video.muted?'Sonido':'Silenciar';};
-  // Ventanas
-  document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>{ const d=$(b.dataset.abrir); d.showModal(); const v=d.querySelector('video'); if(v){video.pause(); v.play().catch(()=>{});} });
-  document.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-  document.querySelectorAll('dialog').forEach(d=>{ d.addEventListener('click',e=>{if(e.target===d)d.close();}); d.addEventListener('close',()=>{const v=d.querySelector('video'); if(v)v.pause();}); });
-  // Juego
-  const marco=$('marco'); let iniciado=false;
-  function iniciar(){ if(iniciado)return; iniciado=true; video.pause();
-    const f=document.createElement('iframe'); f.src='juego/index.html'; f.allow='fullscreen; autoplay; gamepad; pointer-lock'; f.title='Nieve Roja';
-    $('portadaJuego').remove(); marco.appendChild(f); f.focus(); }
-  $('btnJugar').onclick=iniciar;
-  $('btnJugarYa').addEventListener('click',()=>setTimeout(iniciar,500));
-  $('btnPantalla').onclick=()=>{ iniciar(); const fs=marco.requestFullscreen||marco.webkitRequestFullscreen; if(fs)fs.call(marco); };
+  // Sonido del video de fondo
+  $('btnSonido').onclick=()=>{video.muted=!video.muted;if(!video.muted)video.play();$('btnSonido').textContent=video.muted?'Activar sonido':'Silenciar';};
+  video.addEventListener('error',()=>$('btnSonido').style.display='none',true);
+
+  // Juego (se carga una sola vez y sigue vivo aunque cierres la ventana)
+  let juego=null;
+  function cargarJuego(){
+    if(juego) return; video.pause();
+    juego=document.createElement('iframe');
+    juego.src='juego/index.html'; juego.allow='fullscreen; autoplay; gamepad; pointer-lock'; juego.title='Nieve Roja';
+    $('marco').appendChild(juego); setTimeout(()=>juego.focus(),300);
+  }
+  $('btnPantalla').onclick=()=>{const m=$('marco'),fs=m.requestFullscreen||m.webkitRequestFullscreen;if(fs)fs.call(m);};
+
+  // Abrir y cerrar ventanas
+  function abrir(id){
+    const d=$(id); if(!d) return;
+    if(id==='dlgJugar') cargarJuego();
+    if(id==='dlgGaleria') document.querySelectorAll('#gal img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');});
+    if(id==='dlgGdd'){
+      if(navigator.pdfViewerEnabled===false||/Android|iPhone|iPad/i.test(navigator.userAgent)){window.open('docs/GDD_Nieve_Roja_Final.pdf','_blank');return;}
+      $('visorGdd').src='docs/GDD_Nieve_Roja_Final.pdf';
+    }
+    if(id==='dlgTrailer'){video.pause();$('vTrailer').currentTime=0;$('vTrailer').play().catch(()=>{});}
+    if(id==='dlgGameplay') video.pause();
+    d.showModal();
+  }
+  document.querySelectorAll('[data-abre]').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.abre)));
+  document.querySelectorAll('[data-cierra]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+  document.querySelectorAll('dialog').forEach(d=>{
+    d.addEventListener('click',e=>{if(e.target===d)d.close();});
+    d.addEventListener('close',()=>{
+      d.querySelectorAll('video').forEach(v=>v.pause());
+      if(d.id==='dlgGdd') $('visorGdd').src='about:blank';
+      if(!document.querySelector('dialog[open]')&&!juego) video.play().catch(()=>{});
+    });
+  });
+
+  // Galería
+  document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#filtros button').forEach(x=>x.classList.remove('activo'));b.classList.add('activo');
+    document.querySelectorAll('#gal img').forEach(i=>i.classList.toggle('oculto',b.dataset.f!=='todo'&&i.dataset.c!==b.dataset.f));
+  });
+  document.querySelectorAll('#gal img').forEach(i=>i.onclick=()=>{$('fotoImg').src=i.src;$('fotoTit').textContent=i.alt;$('fotoGrande').showModal();});
+
+  // Controles: jugador 1 / 2
+  document.querySelectorAll('#pest button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#pest button').forEach(x=>x.classList.remove('activo'));b.classList.add('activo');
+    $('t1').style.display=b.dataset.j==='1'?'':'none';$('t2').style.display=b.dataset.j==='2'?'':'none';
+  });
+
   // Nieve
-  const c=$('nieve'),x=c.getContext('2d'); let p=[];
-  function tam(){c.width=innerWidth;c.height=innerHeight;p=Array.from({length:Math.min(120,innerWidth/10)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,v:Math.random()*.7+.3,d:Math.random()*.5-.25}));}
-  addEventListener('resize',tam); tam();
-  (function caer(){x.clearRect(0,0,c.width,c.height); x.fillStyle='rgba(255,255,255,.75)';
-    for(const q of p){q.y+=q.v;q.x+=q.d; if(q.y>c.height){q.y=-4;q.x=Math.random()*c.width;} x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();}
+  const c=$('nieve'),x=c.getContext('2d');let copos=[];
+  function tam(){c.width=innerWidth;c.height=innerHeight;copos=Array.from({length:Math.min(140,innerWidth/9)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+.5,v:Math.random()*.7+.3,d:Math.random()*.5-.25}));}
+  addEventListener('resize',tam);tam();
+  (function caer(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.75)';
+    for(const p of copos){p.y+=p.v;p.x+=p.d;if(p.y>c.height){p.y=-4;p.x=Math.random()*c.width;}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}
     requestAnimationFrame(caer);})();
 </script>
 </body>
