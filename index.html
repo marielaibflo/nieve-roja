@@ -23,7 +23,7 @@
 
   /* Portada: lo único en pantalla */
   .portada{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:80px 16px 120px}
-  .portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;z-index:0}
+  .portada video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;z-index:0}
   .portada::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15) 0%,rgba(0,0,0,.85) 85%)}
   .portada>*{position:relative;z-index:2}
   h1{font-family:'Creepster',cursive;font-weight:400;font-size:clamp(68px,12vw,170px);line-height:.95;margin:0;color:var(--rojo2);letter-spacing:5px;text-shadow:0 0 24px rgba(255,0,0,.55),0 6px 0 #3a0004}
@@ -104,8 +104,9 @@
 <canvas id="nieve" aria-hidden="true"></canvas>
 
 <main class="portada">
-  <video id="video" autoplay muted loop playsinline poster="img/poster.jpg"><source src="trailer.mp4" type="video/mp4"></video>
-  <button class="btn sonido" id="btnSonido">Activar sonido</button>
+  <video id="video" muted playsinline preload="none" poster="img/portada.jpg"></video>
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+  <button class="btn sonido" id="btnSonido">Música: activada</button>
 
   <h1>Nieve Roja</h1>
   <p class="lema">Una noche. Un bosque. Algo que sonríe en la oscuridad.</p>
@@ -126,7 +127,7 @@
   </nav>
 </main>
 <section class="seccion"><h2>Tráiler</h2>
-  <div class="pantalla"><a class="btn pc" onclick="pc('vGrande')">Pantalla completa</a><video id="vGrande" controls playsinline preload="metadata" poster="img/portada_trailer.jpg"><source src="trailer.mp4" type="video/mp4"></video></div></section>
+  <div class="pantalla"><a class="btn pc" onclick="pc('vGrande')">Pantalla completa</a><video id="vGrande" controls playsinline preload="metadata" poster="img/portada.jpg"><source src="trailer.mp4" type="video/mp4"></video></div></section>
 <section class="seccion" id="jugarAqui"><h2>Juega Nieve Roja</h2>
   <div class="pantalla" id="pJuego"><a class="btn pc" onclick="pc('fJuego')">Pantalla completa</a><div id="tapa" onclick="cargar()"><span class="btn lleno" style="font-size:26px;padding:22px 48px">Jugar ahora</span></div></div>
   <p style="text-align:center;color:var(--gris);font:14px 'Lora',serif">Para navegador de escritorio (Chrome o Edge). La primera carga puede tardar unos minutos.</p>
@@ -304,8 +305,12 @@ CONSEJOS
 <script>
   const $=id=>document.getElementById(id), video=$('video');
   // Sonido del video de fondo
-  $('btnSonido').onclick=()=>{video.muted=!video.muted;if(!video.muted)video.play();$('btnSonido').textContent=video.muted?'Activar sonido':'Silenciar';};
-  video.addEventListener('error',()=>$('btnSonido').style.display='none',true);
+  const mus=$('musica');mus.volume=0.45;let musOn=true;try{musOn=localStorage.getItem('musica')!=='no'}catch(e){}
+  const pintar=()=>$('btnSonido').textContent=musOn?'Música: activada':'Música: desactivada';pintar();
+  const tocar=()=>{if(musOn)mus.play().catch(()=>{})};tocar();
+  ['click','keydown','touchstart','scroll'].forEach(ev=>document.addEventListener(ev,tocar,{once:true,passive:true}));
+  $('btnSonido').onclick=e=>{e.stopPropagation();musOn=!musOn;try{localStorage.setItem('musica',musOn?'si':'no')}catch(e){};musOn?mus.play().catch(()=>{}):mus.pause();pintar();};
+  document.querySelectorAll('video').forEach(v=>{v.addEventListener('play',()=>{if(!v.muted)mus.pause()});v.addEventListener('pause',tocar)});
 
   // Juego (se carga una sola vez y sigue vivo aunque cierres la ventana)
   let juego=null;
